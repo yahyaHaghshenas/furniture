@@ -1,0 +1,41 @@
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f0f0f0;
+  }
+  
+  .app-header .left img {
+    width: 100px; 
+  }
+  
+  .app-header .right {
+    display: flex;
+    align-items: center;
+  }
+  
+  .app-header .right button {
+    margin-left: 10px;
+  }
+
+ 
+
+  .search-input {
+    border: none; 
+    outline: none; 
+    flex: 1; 
+    border-radius: 8px; 
+    padding: 8px; 
+  }
+  
+  .search-button {
+    background-color: transparent; 
+    border: none; 
+    cursor: pointer; 
+  }
+  
+  .search-button img {
+    width: 20px; 
+    height: 20px;
+  }

@@ -1,0 +1,45 @@
+mat-card {
+    width: auto;
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .sign-buttons {
+    
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .login-form{
+    padding: 2rem;
+
+  }
+  .center{
+    text-align: center;
+  }
+mat-form-field{
+  width: 100%;
+}
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+}
+
+.app-header .left img {
+  width: 100px; 
+}
+
+.app-header .right {
+  display: flex;
+  align-items: center;
+}
+
+.app-header .right button {
+  margin-left: 10px;
+}

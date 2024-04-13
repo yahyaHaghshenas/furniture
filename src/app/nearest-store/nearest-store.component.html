@@ -1,0 +1,54 @@
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY" type="module"></script>
+<app-header></app-header>
+
+<div class="container">
+	<h2 style="text-align: center; margin-top: 2%; margin-bottom: 5%;">Nearest IKEA Stores</h2>
+	
+	<div class="storelist-item">
+		<h3>IKEA Mutiara Damansara</h3>
+		<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.6818678283186!2d101.63478551475743!3d3.155151897693311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc49ac4541de5d%3A0xe00830be36a91a91!2sIKEA%20Damansara!5e0!3m2!1sen!2smy!4v1645570850482!5m2!1sen!2smy" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+		<p><strong> Address:</strong> Jalan PJU 8/8, Damansara Perdana, 47820 Petaling Jaya, Selangor, Malaysia</p>
+		<p><strong>Phone:</strong> +60 3-7726 7777</p>
+		<hr>
+	</div>
+	<div class="storelist-item">
+		<h3>IKEA Cheras</h3>
+		<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.065430211046!2d101.68707061475774!3d3.152833097693758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc48ca20bfb12d%3A0x51cfc74b59f1c52c!2sIKEA%20Malaysia!5e0!3m2!1sen!2smy!4v1645570160739!5m2!1sen!2smy" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+		<p><strong>Address:</strong> Cheras, 55100 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia</p>
+		<p><strong>Phone:</strong> +60 3-7952 7575</p>
+	</div>
+	
+	
+	
+
+</div>
+
+
+<!-- <div id="map" style="height: 400px;"></div>
+
+<google-map
+	height="500px"
+	width="100%"
+	[zoom]="zoom"
+	[center]="center"
+	[options]="options"
+	(mapClick)="click($event)"
+>
+	<map-marker
+		#markerElem
+		*ngFor="let marker of markers"
+		[position]="marker.position"
+		[label]="marker.label"
+		[title]="marker.title"
+		[options]="marker.options"
+		(mapClick)="openInfo(markerElem, marker.info)"
+	>
+	</map-marker>
+
+	<map-info-window>{{ infoContent }}</map-info-window>
+</google-map>
+
+<button (click)="zoomIn()">Zoom in</button>
+<button (click)="zoomOut()">Zoom out</button>
+<button (click)="logCenter()">Log center</button>
+<button (click)="addMarker()">Add marker</button> -->
