@@ -26,6 +26,10 @@ import { OrderComponent } from './order/order.component';
 import {MatSidenav, MatSidenavModule} from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { AnalyticReportComponent } from './analytic-report/analytic-report.component';
+import { HttpClientModule } from '@angular/common/http';
+import { ProductService } from './services/product.service';
+import { Product } from './models/product';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -41,6 +45,7 @@ import { AnalyticReportComponent } from './analytic-report/analytic-report.compo
     PaymentComponent,
     OrderComponent,
     AnalyticReportComponent,
+    ProductsComponent,
     
   ],
   imports: [
@@ -57,9 +62,12 @@ import { AnalyticReportComponent } from './analytic-report/analytic-report.compo
     GoogleMapsModule,
     MatSidenav,
     MatSidenavModule,
-    MatListModule
+    MatListModule,
+    HttpClientModule,
+    FormsModule
   ],
   providers: [
+    ProductService,
     provideAnimationsAsync()
   ],
   bootstrap: [AppComponent]

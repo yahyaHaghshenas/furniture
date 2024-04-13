@@ -1,22 +1,16 @@
 <app-header></app-header>
 <div class="container">
   <div class="product-container">
-
-    <div class="product">
-      <h2 class="product-title" style="color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <p><strong style="color: rgb(35, 35, 105);">Size:</strong>  2 * 0.8 * 0.80</p>
-      <p><strong style="color: rgb(35, 35, 105);">Material:</strong> Leather and Wood</p>
-      
+    <div class="product" *ngIf="product">
+      <h2 class="product-title" style="color: rgb(35, 35, 105);">{{ product.name }}</h2>
+      <img class="product-img" [src]="product.imageUrl" alt="Furniture Image">
+      <p><strong style="color: rgb(35, 35, 105);">Product Description:</strong></p>
+      <p class="product-description">{{ product.description }}</p>
+      <!-- <p><strong style="color: rgb(35, 35, 105);">Size:</strong> {{ product.size }}</p>
+      <p><strong style="color: rgb(35, 35, 105);">Material:</strong> {{ product.material }}</p> -->
       <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="payment()">Proceed to payment</button>
-      </div>
-
+        <p class="product-price">${{ product.price }}</p>
+        <button mat-raised-button color="accent" [routerLink]="['/payment', product._id]">Proceed to payment</button>      </div>
     </div>
-</div>
-
+  </div>
 </div>

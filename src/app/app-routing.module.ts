@@ -22,7 +22,9 @@ const routes: Routes = [
   { path: 'admin-dash', component: AdminDashComponent},
   { path: 'payment', component: PaymentComponent},
   { path: 'order', component: OrderComponent},
-  { path: 'analytic-report', component: AnalyticReportComponent}
+  { path: 'analytic-report', component: AnalyticReportComponent},
+  { path: 'order/:id', component: OrderComponent },
+  { path: 'payment/:id', component: PaymentComponent },
 ];
 
 @NgModule({
