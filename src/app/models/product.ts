@@ -4,6 +4,8 @@ export interface Product {
     description: string;
     price: number;
     imageUrl: string;
-    // size: string;
-    // material: string;
+    
   }
+
+  // size: string;
+    // material: string;

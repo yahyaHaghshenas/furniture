@@ -11,119 +11,12 @@
       <p class="product-description">{{ product.description }}</p>
       <div class="order">
         <p class="product-price">${{ product.price }}</p>
+        
         <button mat-raised-button color="accent" [routerLink]="['/order', product._id]">Order Now!</button>
       </div>
     </div>
-    
-<!-- 
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-        <div class="order">
-          <p class="product-price">$1200</p>
-          <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-        </div>
-    </div>
-
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <div class="order">
-        <p class="product-price">$1200</p>
-        <button mat-raised-button color="accent" (click)="signin()">Order Now!</button>
-      </div>
-    </div>
-     -->
   </div>
+  
 </mat-grid-list>
 
 

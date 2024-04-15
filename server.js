@@ -4,7 +4,7 @@ const app = require('./backend/server');
 
 const port = 3000;
 
-app.set('port', port)
+app.set('port', port);
 
 const server = http.createServer(app);
 

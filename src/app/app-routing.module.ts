@@ -25,6 +25,7 @@ const routes: Routes = [
   { path: 'analytic-report', component: AnalyticReportComponent},
   { path: 'order/:id', component: OrderComponent },
   { path: 'payment/:id', component: PaymentComponent },
+  
 ];
 
 @NgModule({

@@ -35,8 +35,10 @@ export class ProductsComponent implements OnInit {
     );
   }
 
-  signin() {
-   
-    this.router.navigate(['/login']);
-  }
+ 
 }
+
+// signin() {
+   
+//   this.router.navigate(['/login']);
+// }
