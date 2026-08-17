@@ -30,7 +30,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ProductService } from './services/product.service';
 import { Product } from './models/product';
 import { FormsModule } from '@angular/forms';
-import { AddProductComponent } from './add-product/add-product.component';
+import { AddProductComponent } from './admin-dash/add-product/add-product.component';
 import { DeleteProductComponent } from './admin-dash/delete-product/delete-product.component';
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
 

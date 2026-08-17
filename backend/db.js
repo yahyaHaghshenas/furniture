@@ -1,6 +1,12 @@
+require('dotenv').config();
 const MongoClient = require('mongodb').MongoClient;
-const url = 'mongodb+srv://b2000382:abc123gfh@cluster0.mzy0qdi.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0'; // Replace with your MongoDB connection URL
-const dbName = 'myDatabase'; // Replace with your database name
+
+const url = process.env.MONGO_URI;
+const dbName = process.env.MONGO_DB_NAME || 'myDatabase';
+
+if (!url) {
+  throw new Error('MONGO_URI is not set. Copy .env.example to .env and fill in your connection string.');
+}
 
 let db;
 
