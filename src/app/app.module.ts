@@ -31,8 +31,9 @@ import { ProductService } from './services/product.service';
 import { Product } from './models/product';
 import { FormsModule } from '@angular/forms';
 import { AddProductComponent } from './admin-dash/add-product/add-product.component';
-import { DeleteProductComponent } from './admin-dash/delete-product/delete-product.component';
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
+import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -50,9 +51,9 @@ import { EditProductComponent } from './admin-dash/edit-product/edit-product.com
     AnalyticReportComponent,
     ProductsComponent,
     AddProductComponent,
-    DeleteProductComponent,
     EditProductComponent,
-    
+    ConfirmDialogComponent,
+
   ],
   imports: [
     BrowserModule,
@@ -70,7 +71,8 @@ import { EditProductComponent } from './admin-dash/edit-product/edit-product.com
     MatSidenavModule,
     MatListModule,
     HttpClientModule,
-    FormsModule
+    FormsModule,
+    MatDialogModule
   ],
   providers: [
     ProductService,

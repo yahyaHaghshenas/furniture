@@ -31,15 +31,13 @@
       <mat-sidenav #sidenav mode="side" opened style="z-index: 2;" >
         <mat-nav-list>
           <a mat-list-item href="/products" >Home</a>
-          <a mat-list-item>Add a product</a>
-          <a mat-list-item >Edit a product</a>
-          <a mat-list-item >Delete a product</a>
+          <a mat-list-item (click)="addProduct()" >Add a product</a>
           <a mat-list-item href="./analytic-report" >Analytic report</a>
         </mat-nav-list>
       </mat-sidenav>
-  
+
       <mat-sidenav-content>
-      
+
       <div class="product-list">
         <ul>
           <li *ngFor="let product of products" class="product-item" style="margin-bottom: 2%;">
@@ -49,11 +47,11 @@
             </div>
             <div class="desc">
                 <p>
-                    This is a perfect brown sofa, made of high quality cow leather for your comfort. 
+                    {{ product.description }}
                 </p>
             </div>
             <div class="price">
-                <p>$1200</p>
+                <p>${{ product.price }}</p>
             </div>
             <div class="product-actions">
             <button mat-icon-button (click)="editProduct(product)" >

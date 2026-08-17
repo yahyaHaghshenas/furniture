@@ -41,7 +41,7 @@ const createProduct = async (req, res) => {
       imageUrl: req.body.imageUrl
     };
     const result = await db.collection('products').insertOne(product);
-    res.status(201).json(result.ops[0]);
+    res.status(201).json({ _id: result.insertedId, ...product });
   } catch (error) {
     console.error('Error creating product:', error);
     res.status(500).json({ error: 'An error occurred' });
@@ -60,7 +60,7 @@ const updateProduct = async (req, res) => {
       imageUrl: req.body.imageUrl
     };
     const result = await db.collection('products').updateOne(
-      { _id: productId },
+      { _id: new ObjectId(productId) },
       { $set: updatedProduct }
     );
     if (result.modifiedCount > 0) {
@@ -79,7 +79,7 @@ const deleteProduct = async (req, res) => {
   try {
     const db = getDb();
     const productId = req.params.id;
-    const result = await db.collection('products').deleteOne({ _id: productId });
+    const result = await db.collection('products').deleteOne({ _id: new ObjectId(productId) });
     if (result.deletedCount > 0) {
       res.json({ message: 'Product deleted successfully' });
     } else {

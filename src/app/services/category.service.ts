@@ -5,30 +5,30 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-export class ProductService {
-  private apiUrl = 'http://localhost:3000/api/products';
+export class CategoryService {
+  private apiUrl = 'http://localhost:3000/api/categories';
 
   constructor(private http: HttpClient) { }
 
-  getProducts(): Observable<any[]> {
+  getCategories(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
   }
 
-  getProductById(id: string): Observable<any> {
+  getCategoryById(id: string): Observable<any> {
     const url = `${this.apiUrl}/${id}`;
     return this.http.get<any>(url);
   }
 
-  createProduct(product: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl, product);
+  createCategory(category: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl, category);
   }
 
-  updateProduct(id: string, product: any): Observable<any> {
+  updateCategory(id: string, category: any): Observable<any> {
     const url = `${this.apiUrl}/${id}`;
-    return this.http.put<any>(url, product);
+    return this.http.put<any>(url, category);
   }
 
-  deleteProduct(id: string): Observable<any> {
+  deleteCategory(id: string): Observable<any> {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<any>(url);
   }

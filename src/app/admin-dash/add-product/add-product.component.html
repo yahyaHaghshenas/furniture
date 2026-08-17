@@ -1,1 +1,37 @@
-<p>add-product works!</p>
+<header class="app-header">
+  <div class="left">
+    <p><a href="/admin-dash">FurniStore Admin</a></p>
+  </div>
+</header>
+
+<div class="form-container">
+  <mat-card>
+    <h2>Add a product</h2>
+    <form #productForm="ngForm" (ngSubmit)="save()">
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput name="name" [(ngModel)]="product.name" required>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <input matInput name="description" [(ngModel)]="product.description" required>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Price</mat-label>
+        <input matInput name="price" type="number" step="0.01" [(ngModel)]="product.price" required>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Image URL</mat-label>
+        <input matInput name="imageUrl" [(ngModel)]="product.imageUrl" required>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="productForm.invalid">Save</button>
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </mat-card>
+</div>

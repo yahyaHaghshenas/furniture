@@ -1,4 +1,5 @@
 const { getDb } = require('../db');
+const { ObjectId } = require('mongodb');
 
 // Get all categories
 const getAllCategories = async (req, res) => {
@@ -17,7 +18,7 @@ const getCategoryById = async (req, res) => {
   try {
     const db = getDb();
     const categoryId = req.params.id;
-    const category = await db.collection('categories').findOne({ _id: categoryId });
+    const category = await db.collection('categories').findOne({ _id: new ObjectId(categoryId) });
     if (category) {
       res.json(category);
     } else {
@@ -35,7 +36,7 @@ const createCategory = async (req, res) => {
     const db = getDb();
     const category = req.body;
     const result = await db.collection('categories').insertOne(category);
-    res.status(201).json(result.ops[0]);
+    res.status(201).json({ _id: result.insertedId, ...category });
   } catch (error) {
     console.error('Error creating category:', error);
     res.status(500).json({ error: 'An error occurred' });
@@ -49,7 +50,7 @@ const updateCategory = async (req, res) => {
     const categoryId = req.params.id;
     const updatedCategory = req.body;
     const result = await db.collection('categories').updateOne(
-      { _id: categoryId },
+      { _id: new ObjectId(categoryId) },
       { $set: updatedCategory }
     );
     if (result.modifiedCount > 0) {
@@ -68,7 +69,7 @@ const deleteCategory = async (req, res) => {
   try {
     const db = getDb();
     const categoryId = req.params.id;
-    const result = await db.collection('categories').deleteOne({ _id: categoryId });
+    const result = await db.collection('categories').deleteOne({ _id: new ObjectId(categoryId) });
     if (result.deletedCount > 0) {
       res.json({ message: 'Category deleted successfully' });
     } else {

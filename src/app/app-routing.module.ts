@@ -7,6 +7,8 @@ import { OrdersComponent } from './orders/orders.component';
 import { NearestStoreComponent } from './nearest-store/nearest-store.component';
 import { SignupComponent } from './signup/signup.component';
 import { AdminDashComponent } from './admin-dash/admin-dash.component';
+import { AddProductComponent } from './admin-dash/add-product/add-product.component';
+import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
 import { PaymentComponent } from './payment/payment.component';
 import { OrderComponent } from './order/order.component';
 import { AnalyticReportComponent } from './analytic-report/analytic-report.component';
@@ -20,6 +22,8 @@ const routes: Routes = [
   { path: 'nearest-store', component: NearestStoreComponent},
   { path: 'signup', component: SignupComponent},
   { path: 'admin-dash', component: AdminDashComponent},
+  { path: 'admin-dash/add-product', component: AddProductComponent},
+  { path: 'admin-dash/edit-product/:id', component: EditProductComponent},
   { path: 'payment', component: PaymentComponent},
   { path: 'order', component: OrderComponent},
   { path: 'analytic-report', component: AnalyticReportComponent},
