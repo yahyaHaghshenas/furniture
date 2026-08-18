@@ -4,6 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CartService } from '../services/cart.service';
 import { OrderService } from '../services/order.service';
 import { CartItem } from '../models/cart-item';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-payment',
@@ -40,6 +41,23 @@ export class PaymentComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    this.loadPayPalScript().then(() => this.renderPayPalButtons());
+  }
+
+  private loadPayPalScript(): Promise<void> {
+    return new Promise((resolve) => {
+      if (window.paypal) {
+        resolve();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = `https://www.paypal.com/sdk/js?currency=USD&client-id=${environment.paypalClientId}`;
+      script.onload = () => resolve();
+      document.body.appendChild(script);
+    });
+  }
+
+  private renderPayPalButtons(): void {
     window.paypal.Buttons(
       {
         style: {
