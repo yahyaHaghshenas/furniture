@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+<div class="cart-container" *ngIf="(items$ | async) as items">
+  <h1>Your Cart</h1>
+
+  <div class="empty-cart" *ngIf="items.length === 0">
+    <p>Your cart is empty.</p>
+    <button mat-raised-button color="accent" routerLink="/products">Browse Products</button>
+  </div>
+
+  <div class="cart-items" *ngIf="items.length > 0">
+    <div class="cart-item" *ngFor="let item of items">
+      <img [src]="item.imageUrl" alt="{{ item.name }}" class="cart-item-image">
+      <div class="cart-item-info">
+        <h3>{{ item.name }}</h3>
+        <p>${{ item.price | number:'1.2-2' }}</p>
+      </div>
+      <div class="cart-item-quantity">
+        <label>Qty</label>
+        <input type="number" min="1" [ngModel]="item.quantity" (ngModelChange)="updateQuantity(item.productId, $event)">
+      </div>
+      <div class="cart-item-subtotal">
+        <p>${{ item.price * item.quantity | number:'1.2-2' }}</p>
+      </div>
+      <button mat-icon-button (click)="removeItem(item.productId)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Total: ${{ (total$ | async) | number:'1.2-2' }}</h3>
+      <div class="cart-actions">
+        <button mat-button color="warn" (click)="clearCart()">Clear Cart</button>
+        <button mat-raised-button color="primary" (click)="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
