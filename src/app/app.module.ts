@@ -34,6 +34,9 @@ import { AddProductComponent } from './admin-dash/add-product/add-product.compon
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
 import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { CartComponent } from './cart/cart.component';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
   declarations: [
@@ -53,6 +56,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     AddProductComponent,
     EditProductComponent,
     ConfirmDialogComponent,
+    CartComponent,
 
   ],
   imports: [
@@ -72,7 +76,9 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatListModule,
     HttpClientModule,
     FormsModule,
-    MatDialogModule
+    MatDialogModule,
+    MatBadgeModule,
+    MatSnackBarModule
   ],
   providers: [
     ProductService,

@@ -1,121 +1,104 @@
-// import { Component, ElementRef, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-// import { ActivatedRoute } from '@angular/router';
-// import { ProductService } from '../services/product.service';
-// import { Product } from '../models/product';
-
-// declare var paypal: any;
-
-// @Component({
-//   selector: 'app-payment',
-//   templateUrl: './payment.component.html',
-//   styleUrls: ['./payment.component.css']
-// })
-// export class PaymentComponent implements OnInit {
-//   product: Product | null = null;
-//   quantity = 1;
-//   totalAmount = 0;
-
-//   @ViewChild('paymentRef', { static: false }) paymentRef!: ElementRef;
-
-//   constructor(
-//     private route: ActivatedRoute,
-//     private productService: ProductService
-//   ) {}
-
-//   ngOnInit(): void {
-//     const productId = this.route.snapshot.paramMap.get('id')!;
-//     this.getProductDetails(productId);
-//   }
-
-  
-
-//   getProductDetails(productId: string) {
-//     this.productService.getProductById(productId).subscribe(
-//       (product: Product) => {
-//         this.product = product;
-//         this.calculateTotalAmount();
-//         this.loadPayPalScript();
-//       },
-//       (error) => {
-//         console.error('Error getting product details:', error);
-//       }
-//     );
-//   }
-
-//   loadPayPalScript() {
-//     if (window.paypal) {
-//       this.initializePayPalButtons();
-//     } else {
-//       const script = document.createElement('script');
-//       script.src = 'https://www.paypal.com/sdk/js?currency=USD&client-id=AZurNhNKy1UYuhlj8-87m--GfGTlQn7i5e3KEieYo2xzCbyUuVm_STixSzkKYdJVAjra7EG3fbDF2an0';
-//       script.async = true;
-//       script.onload = () => this.initializePayPalButtons();
-//       document.body.appendChild(script);
-//     }
-//   }
-
-//   calculateTotalAmount() {
-//     if (this.product) {
-//       this.totalAmount = this.product.price * this.quantity;
-//     }
-//   }
-
-//   initializePayPalButtons() {
-//     if (this.product && this.paymentRef) {
-//       paypal.Buttons({
-//         createOrder: (data: any, actions: any) => {
-//           return actions.order.create({
-//             purchase_units: [{
-//               amount: {
-//                 value: this.totalAmount.toFixed(2)
-//               }
-//             }]
-//           });
-//         },
-//         onApprove: (data: any, actions: any) => {
-//           return actions.order.capture().then((details: any) => {
-//             alert('Transaction completed by ' + details.payer.name.given_name);
-//           });
-//         }
-//       }).render(this.paymentRef.nativeElement);
-//     }
-//   }
-// }
-
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-//import {PaymentService } from '../payment.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CartService } from '../services/cart.service';
+import { OrderService } from '../services/order.service';
+import { CartItem } from '../models/cart-item';
+
 @Component({
   selector: 'app-payment',
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.css'
 })
-export class PaymentComponent implements OnInit {
- amount = 0;
+export class PaymentComponent implements OnInit, AfterViewInit {
 
- @ViewChild('paymentRef', {static: true}) paymentRef!: ElementRef;
+  items: CartItem[] = [];
+  total = 0;
+  orderConfirmed = false;
+  confirmedOrderId: string | null = null;
 
- //constructor(private router: Router, private payment: PaymentService){}
- 
- ngOnInit(): void {
-   //this.amount = this.payment.totalAmount;  
-   this.amount = 1200;
-   window.paypal.Buttons(
-    {
-      style:{
-        layout: 'horizontal',
-        color: 'blue',
-        shape: 'rect',
-        label: 'paypal',
-      }
+  @ViewChild('paymentRef', { static: false }) paymentRef!: ElementRef;
+
+  constructor(
+    private cartService: CartService,
+    private orderService: OrderService,
+    private snackBar: MatSnackBar,
+    private router: Router,
+  ) { }
+
+  ngOnInit(): void {
+    this.items = this.cartService.getItems();
+    this.total = this.cartService.getTotal();
+
+    if (!this.items.length) {
+      this.router.navigate(['/cart']);
     }
-   ).render(this.paymentRef.nativeElement);
- }
+  }
 
-//  cancel(){
-//   this.router.navigate(['./order']);
-//  }
+  ngAfterViewInit(): void {
+    if (!this.items.length) {
+      return;
+    }
 
+    window.paypal.Buttons(
+      {
+        style: {
+          layout: 'horizontal',
+          color: 'blue',
+          shape: 'rect',
+          label: 'paypal',
+        },
+        createOrder: (data: any, actions: any) => {
+          return actions.order.create({
+            purchase_units: [{
+              amount: {
+                value: this.total.toFixed(2),
+              },
+            }],
+          });
+        },
+        onApprove: (data: any, actions: any) => {
+          return actions.order.capture().then((details: any) => this.handleApproval(data, details));
+        },
+        onError: (err: any) => {
+          console.error('PayPal error:', err);
+          this.snackBar.open('Payment failed. Please try again.', 'Dismiss', { duration: 4000 });
+        },
+      }
+    ).render(this.paymentRef.nativeElement);
+  }
 
+  handleApproval(data: any, details: any) {
+    const order = {
+      items: this.items.map(item => ({
+        productId: item.productId,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+      })),
+      total: this.total,
+      paypal: {
+        orderId: data.orderID,
+        payerId: details.payer?.payer_id,
+        payerEmail: details.payer?.email_address,
+        status: details.status,
+      },
+    };
 
+    this.orderService.createOrder(order).subscribe({
+      next: (res) => {
+        this.confirmedOrderId = res._id;
+        this.orderConfirmed = true;
+        this.cartService.clear();
+      },
+      error: (error) => {
+        console.error('Error saving order:', error);
+        this.snackBar.open('Payment captured but saving your order failed — please contact support.', 'Dismiss', { duration: 8000 });
+      },
+    });
+  }
+
+  continueShopping(): void {
+    this.router.navigate(['/products']);
+  }
 }

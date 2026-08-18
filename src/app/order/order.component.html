@@ -10,7 +10,10 @@
       <p><strong style="color: rgb(35, 35, 105);">Material:</strong> {{ product.material }}</p> -->
       <div class="order">
         <p class="product-price">${{ product.price }}</p>
-        <button mat-raised-button color="accent" [routerLink]="['/payment', product._id]">Proceed to payment</button>      </div>
+        <label for="quantity">Quantity:</label>
+        <input id="quantity" type="number" min="1" [(ngModel)]="quantity" class="quantity-input">
+        <button mat-raised-button color="accent" (click)="addToCart()">Add to Cart</button>
+      </div>
     </div>
   </div>
 </div>

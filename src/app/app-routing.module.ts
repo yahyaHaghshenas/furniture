@@ -11,6 +11,7 @@ import { AddProductComponent } from './admin-dash/add-product/add-product.compon
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
 import { PaymentComponent } from './payment/payment.component';
 import { OrderComponent } from './order/order.component';
+import { CartComponent } from './cart/cart.component';
 import { AnalyticReportComponent } from './analytic-report/analytic-report.component';
 
 const routes: Routes = [
@@ -26,10 +27,10 @@ const routes: Routes = [
   { path: 'admin-dash/edit-product/:id', component: EditProductComponent},
   { path: 'payment', component: PaymentComponent},
   { path: 'order', component: OrderComponent},
+  { path: 'cart', component: CartComponent},
   { path: 'analytic-report', component: AnalyticReportComponent},
   { path: 'order/:id', component: OrderComponent },
-  { path: 'payment/:id', component: PaymentComponent },
-  
+
 ];
 
 @NgModule({

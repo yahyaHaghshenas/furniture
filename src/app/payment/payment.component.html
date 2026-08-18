@@ -1,50 +1,30 @@
-<!-- <app-header></app-header>
-<div class="payment-container">
-  <div class="img" *ngIf="product">
-    <img [src]="product.imageUrl" alt="Furniture Image">
-  </div>
-  <div *ngIf="product">
-    <div class="amount">
-        <h4>Total Amount to Pay: ${{ totalAmount | number:'1.2-2' }}</h4>
-    </div>
-    <div class="quantity">
-      <label for="quantity">Quantity:</label>
-      <select id="quantity" [(ngModel)]="quantity" (change)="calculateTotalAmount()">
-        <option *ngFor="let i of [1, 2, 3, 4, 5]" [value]="i">{{ i }}</option>
-      </select>
-    </div>
-    <div class="info">
-      <h5>Please do not refresh the browser</h5>
-    </div>
-    
-    <div #paymentRef></div>
-    <div id="paypal-button-container"></div>
-    <div class="back">
-      <button mat-raised-button color="warn" routerLink="/order">Cancel</button>
-    </div>
-  </div>
-</div> -->
-
 <app-header></app-header>
 
-<div class="payment-container">
-    <div class="img">
-        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-    
-    </div>
-    <div>
-        <div class="amount">
-            <h4>Total Amount to Pay 1200$</h4>
-        </div>
-        <div class="info">
-            
-
-            <h5>Please do not refresh the browser</h5>
+<div class="payment-container" *ngIf="!orderConfirmed">
+    <div class="items-summary">
+        <div class="payment-item" *ngFor="let item of items">
+            <img [src]="item.imageUrl" alt="{{ item.name }}">
+            <div class="payment-item-info">
+                <p>{{ item.name }} &times; {{ item.quantity }}</p>
+                <p>${{ item.price * item.quantity | number:'1.2-2' }}</p>
             </div>
-        <div #paymentRef></div>
-        <div class="back">
-            <button mat-raised-button color="warn" ><a href="./order">Cancel</a></button>
         </div>
     </div>
-    
+
+    <div class="amount">
+        <h4>Total Amount to Pay: ${{ total | number:'1.2-2' }}</h4>
+    </div>
+    <div class="info">
+        <h5>Please do not refresh the browser</h5>
+    </div>
+    <div #paymentRef></div>
+    <div class="back">
+        <button mat-raised-button color="warn" routerLink="/cart">Cancel</button>
+    </div>
+</div>
+
+<div class="payment-container confirmation" *ngIf="orderConfirmed">
+    <h2>Thank you for your order!</h2>
+    <p>Order ID: {{ confirmedOrderId }}</p>
+    <button mat-raised-button color="primary" (click)="continueShopping()">Continue Shopping</button>
 </div>

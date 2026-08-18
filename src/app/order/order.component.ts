@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ProductService } from '../services/product.service';
+import { CartService } from '../services/cart.service';
 import { Product } from '../models/product';
 
 @Component({
@@ -12,16 +14,18 @@ import { Product } from '../models/product';
 export class OrderComponent implements OnInit {
 
   product: Product | null = null;
+  quantity = 1;
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
+    private cartService: CartService,
+    private snackBar: MatSnackBar,
     private router: Router
   ) { }
 
   ngOnInit() {
     const productId = this.route.snapshot.paramMap.get('id')!;
-    console.log('Product ID:', productId);
     this.getProductDetails(productId);
   }
 
@@ -35,10 +39,13 @@ export class OrderComponent implements OnInit {
       }
     );
   }
- 
 
-  payment() {
-   
-    this.router.navigate(['/payment']);
+  addToCart() {
+    if (!this.product) {
+      return;
+    }
+    this.cartService.addItem(this.product, this.quantity);
+    const snackBarRef = this.snackBar.open(`Added "${this.product.name}" to cart`, 'View Cart', { duration: 3000 });
+    snackBarRef.onAction().subscribe(() => this.router.navigate(['/cart']));
   }
 }

@@ -11,8 +11,8 @@
       <p class="product-description">{{ product.description }}</p>
       <div class="order">
         <p class="product-price">${{ product.price }}</p>
-        
-        <button mat-raised-button color="accent" [routerLink]="['/order', product._id]">Order Now!</button>
+        <button mat-button [routerLink]="['/order', product._id]">View Details</button>
+        <button mat-raised-button color="accent" (click)="addToCart(product)">Add to Cart</button>
       </div>
     </div>
   </div>
