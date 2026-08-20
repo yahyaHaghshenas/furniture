@@ -1,24 +1,53 @@
 <app-header></app-header>
 
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">New season arrivals</span>
+    <h1>Furniture that feels like home.</h1>
+    <p>Curated pieces for every room, crafted to last and designed to inspire.</p>
+  </div>
+</section>
 
-<mat-grid-list cols="2" rowHeight="300px">
-  
-  <div class="product-container">
-    <div *ngFor="let product of products" class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">{{ product.name }}</h2>
-      <img class="product-img" [src]="product.imageUrl" alt="Furniture Image">
-      <p><strong style="color: rgb(35, 35, 105);">Product Description:</strong></p>
-      <p class="product-description">{{ product.description }}</p>
-      <div class="order">
-        <p class="product-price">${{ product.price }}</p>
-        <button mat-button [routerLink]="['/order', product._id]">View Details</button>
-        <button mat-raised-button color="accent" (click)="addToCart(product)">Add to Cart</button>
+<section class="catalog">
+  <div class="catalog-header">
+    <div>
+      <h2>{{ activeCategory ? activeCategory : 'All Products' }}</h2>
+      <p class="catalog-count">{{ products.length }} product{{ products.length === 1 ? '' : 's' }}</p>
+    </div>
+  </div>
+
+  <div class="category-pills" *ngIf="categories.length">
+    <a [routerLink]="['/products']" class="pill" [class.active]="!activeCategory">All</a>
+    <a *ngFor="let category of categories" [routerLink]="['/products']" [queryParams]="{ category: category.name }" class="pill" [class.active]="activeCategory === category.name">{{ category.name }}</a>
+  </div>
+
+  <div class="product-grid" *ngIf="products.length; else emptyState">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-media">
+        <a [routerLink]="['/order', product._id]" class="media-link">
+          <img [src]="product.imageUrl" alt="{{ product.name }}">
+        </a>
+        <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
+        <button mat-mini-fab color="primary" class="quick-add" (click)="addToCart(product)" aria-label="Add to cart">
+          <mat-icon>add_shopping_cart</mat-icon>
+        </button>
+      </div>
+      <div class="product-info">
+        <a [routerLink]="['/order', product._id]" class="product-name">{{ product.name }}</a>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-footer">
+          <span class="product-price">${{ product.price }}</span>
+          <button mat-stroked-button color="primary" [routerLink]="['/order', product._id]">Details</button>
+        </div>
       </div>
     </div>
   </div>
-  
-</mat-grid-list>
 
-
-
-
+  <ng-template #emptyState>
+    <div class="empty-catalog">
+      <mat-icon>inventory_2</mat-icon>
+      <p>No products found{{ activeCategory ? ' in ' + activeCategory : '' }}.</p>
+      <a routerLink="/products" class="clear-link" *ngIf="activeCategory">Clear filter</a>
+    </div>
+  </ng-template>
+</section>

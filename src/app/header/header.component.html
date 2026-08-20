@@ -1,32 +1,54 @@
 
-<header class="app-header">
-    <div class="left">
-      <!--<img src="path/to/logo.png" alt="Site Logo">-->
-      <p><a href="/products">FurniStore</a></p>
+<header class="app-header" style="display:flex; justify-content:space-between;">
+    <div class="left" style="display:flex; align-items:center; justify-content: center;">
+      <!-- <img src="assets/concept.png" alt="Site Logo" class="logo"> -->
+      <a href="/products">
+        <img src="assets/images/logo.png" alt="Site Logo">
+      </a>
+      <!-- <p><a href="/products">FurniStore</a></p> -->
+
+      <button mat-button [matMenuTriggerFor]="categoriesMenu">
+        Categories
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #categoriesMenu="matMenu">
+        <button mat-menu-item routerLink="/products">All Products</button>
+        <button mat-menu-item *ngFor="let category of categories" [routerLink]="['/products']" [queryParams]="{ category: category.name }">{{ category.name }}</button>
+        <button mat-menu-item *ngIf="!categories.length" disabled>No categories yet</button>
+      </mat-menu>
+
+      <button mat-button routerLink="/nearest-store">Find the nearest stores</button>
+
     </div>
-    
-    <div class="search-container">
+
+    <div class="search-container" style="display:flex; align-items:center; justify-content: center;">
         <input type="text" class="search-input" placeholder="Search...">
         <button class="search-button">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <mat-icon>search</mat-icon>
         </button>
       </div>
     <div class="right">
-      <div class="right">
+      <div class="right" *ngIf="isAdmin$ | async">
         <button mat-button routerLink="/admin-dash">Admin Dashboard</button>
       </div>
-        <button mat-button routerLink="/nearest-store">Find the nearest stores</button>
+        
         <button mat-icon-button routerLink="/cart" [matBadge]="(cartCount$ | async) || ''" [matBadgeHidden]="!(cartCount$ | async)" matBadgeColor="warn" matBadgeSize="small">
-            <i class="fa-solid fa-cart-shopping"></i>
+            <mat-icon>shopping_cart</mat-icon>
         </button>
-        <mat-menu #profileMenu="matMenu">
-            <button mat-menu-item routerLink="/profile">Profile</button>
-            <button mat-menu-item routerLink="/orders">View Orders</button>
-            <button mat-menu-item routerLink="/products">Sign Out</button>
-        </mat-menu>
-        <button mat-icon-button [matMenuTriggerFor]="profileMenu">
-            <i class="fas fa-user"></i>
-        </button>
+        <ng-container *ngIf="isLoggedIn$ | async; else loggedOut">
+          <mat-menu #profileMenu="matMenu">
+              <button mat-menu-item routerLink="/profile">Profile</button>
+              <button mat-menu-item routerLink="/orders">View Orders</button>
+              <button mat-menu-item (click)="signOut()">Sign Out</button>
+          </mat-menu>
+          <button mat-icon-button [matMenuTriggerFor]="profileMenu">
+              <mat-icon>person</mat-icon>
+          </button>
+        </ng-container>
+        <ng-template #loggedOut>
+          <button mat-button routerLink="/login">Login</button>
+          <button mat-button routerLink="/signup">Sign Up</button>
+        </ng-template>
     </div>
   </header>
   

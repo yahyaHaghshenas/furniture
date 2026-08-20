@@ -11,8 +11,9 @@ export class ProductService {
 
   constructor(private http: HttpClient) { }
 
-  getProducts(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+  getProducts(category?: string): Observable<any[]> {
+    const url = category ? `${this.apiUrl}?category=${encodeURIComponent(category)}` : this.apiUrl;
+    return this.http.get<any[]>(url);
   }
 
   getProductById(productId: string): Observable<Product> {

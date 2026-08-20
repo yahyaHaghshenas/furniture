@@ -1,0 +1,33 @@
+<app-admin-header></app-admin-header>
+
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="page-subtitle">Manage your catalog, categories, and view performance at a glance.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon"><mat-icon>inventory_2</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ productCount }}</div>
+        <div class="stat-label">Products</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><mat-icon>sell</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ categoryCount }}</div>
+        <div class="stat-label">Categories</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Quick actions</h2>
+  <div class="dashboard-container">
+    <mat-card class="dashboard-card" *ngFor="let action of actions" (click)="navigate(action.path)">
+      <mat-icon class="dashboard-icon">{{ action.icon }}</mat-icon>
+      <span class="dashboard-label">{{ action.label }}</span>
+    </mat-card>
+  </div>
+</div>

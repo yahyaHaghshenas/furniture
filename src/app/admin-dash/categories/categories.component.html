@@ -1,0 +1,49 @@
+<app-admin-header></app-admin-header>
+
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Categories</h1>
+    <p class="page-subtitle">{{ categories.length }} categor{{ categories.length === 1 ? 'y' : 'ies' }} in your catalog</p>
+  </div>
+
+  <div class="form-shell">
+    <mat-card class="categories-card">
+      <form class="add-form" (ngSubmit)="addCategory()">
+        <mat-form-field appearance="outline">
+          <mat-label>New category name</mat-label>
+          <input matInput name="newCategoryName" [(ngModel)]="newCategoryName" required>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="!newCategoryName.trim()">
+          <mat-icon>add</mat-icon>
+          Add
+        </button>
+      </form>
+
+      <ul class="category-list">
+        <li *ngFor="let category of categories" class="category-item">
+          <ng-container *ngIf="editingId === category._id; else viewMode">
+            <mat-form-field appearance="outline" class="edit-field">
+              <input matInput [(ngModel)]="editingName" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+            <button mat-icon-button (click)="saveEdit(category)" [disabled]="!editingName.trim()" aria-label="Save">
+              <mat-icon>check</mat-icon>
+            </button>
+            <button mat-icon-button (click)="cancelEdit()" aria-label="Cancel">
+              <mat-icon>close</mat-icon>
+            </button>
+          </ng-container>
+          <ng-template #viewMode>
+            <span class="category-name">{{ category.name }}</span>
+            <button mat-icon-button (click)="startEdit(category)" aria-label="Edit category">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="deleteCategory(category)" aria-label="Delete category">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </ng-template>
+        </li>
+        <li *ngIf="!categories.length" class="empty-state">No categories yet — add one above.</li>
+      </ul>
+    </mat-card>
+  </div>
+</div>

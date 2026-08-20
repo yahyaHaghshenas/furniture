@@ -1,54 +1,105 @@
-<app-header></app-header>
-<div style="text-align: center;color: rgb(35, 35, 105); margin-top: 5%;">
-  <h1 >We Are So Happy That You Joining Us!</h1>
-  <h3>Sign Up and enjoy monthly promotions and discounts</h3>
-</div>
+<div class="auth-page">
+  <div class="brand-panel">
+    <div class="brand-content">
+      <a href="/products" class="brand-logo">FurniStore</a>
+      <h1>Join a home worth showing off.</h1>
+      <p>Create an account to save favorites, track orders and check out faster.</p>
+    </div>
+  </div>
 
-<div class="signup-container">
-  <mat-card class="signup-card">
-    <form class="signup-form">
-      <div class="form-container">
-        <div class="column">
-          <div>
-            
-            <mat-form-field>
-              <input matInput placeholder="Please enter your full name" type="formControlName="control>
-            </mat-form-field>
-          </div>
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please enter your email" type="email">
+  <div class="form-panel">
+    <div class="form-wrapper">
+      <h2>Create your account</h2>
+      <p class="subtitle">It only takes a minute to get started</p>
+
+      <form #form="ngForm" (ngSubmit)="signup(form)" class="signup-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Full name</mat-label>
+          <input matInput name="name" [(ngModel)]="signupData.name" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" [(ngModel)]="signupData.email" required>
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" name="password" [(ngModel)]="signupData.password" required>
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+              <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
           </mat-form-field>
-          </div>
-          
+
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm password</mat-label>
+            <input matInput [type]="hideConfirm ? 'password' : 'text'" name="confirmPassword" [(ngModel)]="signupData.confirmPassword" required>
+            <button mat-icon-button matSuffix type="button" (click)="hideConfirm = !hideConfirm" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideConfirm">
+              <mat-icon>{{hideConfirm ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
         </div>
-        <div class="column">
-          <div>
-            <mat-form-field> 
-              <input matInput placeholder="Please enter your phone number" type="tel">
-            </mat-form-field>
+
+        <div class="optional-section">
+          <div class="optional-heading">
+            <span>Delivery details</span>
+            <span class="optional-tag">Optional</span>
           </div>
-          
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please enter your password" type="password">
-            </mat-form-field>
-          </div>
-          
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please retype your password" type="password">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone number</mat-label>
+            <input matInput type="tel" name="phone" [(ngModel)]="signupData.phone">
           </mat-form-field>
-          </div>
-          
+
+          <mat-form-field appearance="outline">
+            <mat-label>Street address</mat-label>
+            <input matInput name="street" [(ngModel)]="signupData.address.street">
+          </mat-form-field>
+
+          <div class="field-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ loadingLocations ? 'Loading countries…' : 'Country' }}</mat-label>
+              <mat-select name="country" [(ngModel)]="selectedCountryIso" (selectionChange)="onCountryChange($event.value)" [disabled]="loadingLocations">
+                <mat-option *ngFor="let country of countries" [value]="country.isoCode">{{ country.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>State / Province</mat-label>
+              <mat-select name="state" [(ngModel)]="selectedStateIso" (selectionChange)="onStateChange($event.value)" [disabled]="!states.length">
+                <mat-option *ngFor="let state of states" [value]="state.isoCode">{{ state.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
           </div>
 
-      </div>
-      <div class="signup-button">
-        <button mat-raised-button color="primary" (click)="signin()">Sign Up</button>
-      </div>
-    </form>
-</mat-card>
+          <div class="field-row">
+            <mat-form-field appearance="outline" *ngIf="!cityDataUnavailable">
+              <mat-label>City</mat-label>
+              <mat-select name="city" [(ngModel)]="signupData.address.city" [disabled]="!cities.length">
+                <mat-option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" *ngIf="cityDataUnavailable">
+              <mat-label>City</mat-label>
+              <input matInput name="city" [(ngModel)]="signupData.address.city">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Postal code</mat-label>
+              <input matInput name="postalCode" [(ngModel)]="signupData.address.postalCode">
+            </mat-form-field>
+          </div>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" class="submit-button" [disabled]="form.invalid">Create Account</button>
+      </form>
+
+      <p class="signin-prompt">
+        Already have an account?
+        <button type="button" class="link-button" (click)="signin()">Sign in</button>
+      </p>
+    </div>
+  </div>
 </div>
-
-

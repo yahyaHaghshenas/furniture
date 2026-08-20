@@ -1,54 +1,182 @@
 <app-header></app-header>
 
-<h1 style="text-align: center;color: rgb(35, 35, 105); margin-top: 5%;">You can update your personal Information here</h1>
+<div class="profile-page">
+  <div class="profile-shell" *ngIf="!loading; else loadingTpl">
 
-<div class="signup-container">
-    
-  <mat-card class="signup-card">
-    <form class="signup-form">
-      <div class="form-container">
-        <div class="column">
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Full Name" type="formControlName="control>
-            </mat-form-field>
-          </div>
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Email" type="email">
-          </mat-form-field>
-          </div>
-          <div>
-            <mat-form-field> 
-              <input matInput placeholder="Phone Number" type="tel">
-            </mat-form-field>
-          </div>
+    <div class="profile-hero">
+      <div class="avatar">{{ initials }}</div>
+      <div class="hero-info">
+        <h1>{{ user?.name }}</h1>
+        <p class="hero-email">{{ user?.email }}</p>
+        <div class="hero-meta">
+          <span class="role-chip" [class.role-admin]="user?.role === 'admin'">{{ user?.role === 'admin' ? 'Administrator' : 'Customer' }}</span>
+          <span class="member-since" *ngIf="user?.createdAt">Member since {{ user?.createdAt | date: 'MMM yyyy' }}</span>
         </div>
-        <div class="column">
-
-          
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please enter your old password" type="password">
-            </mat-form-field>
-          </div>
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please enter your new password" type="password">
-            </mat-form-field>
-          </div>
-          <div>
-            <mat-form-field>
-              <input matInput placeholder="Please retype your new password" type="password">
-            </mat-form-field>
-          </div>
-          
-          </div>
-
       </div>
-      <div class="signup-button">
-        <button mat-raised-button color="primary">Save Changes</button>
+      <button mat-stroked-button *ngIf="!editMode" type="button" class="edit-toggle" (click)="startEdit()">
+        <mat-icon>edit</mat-icon>
+        Edit profile
+      </button>
+    </div>
+
+    <!-- Read-only view -->
+    <div class="profile-grid" *ngIf="!editMode">
+      <div class="profile-card">
+        <h2>Personal information</h2>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Full name</dt>
+            <dd>{{ user?.name }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Email</dt>
+            <dd>{{ user?.email }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Phone number</dt>
+            <dd [class.empty]="!user?.phone">{{ user?.phone || 'Not provided' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="profile-card">
+        <h2>Delivery address</h2>
+        <dl class="info-list" *ngIf="hasSavedAddress; else noAddress">
+          <div class="info-row" *ngIf="user?.address?.street">
+            <dt>Street</dt>
+            <dd>{{ user?.address?.street }}</dd>
+          </div>
+          <div class="info-row" *ngIf="user?.address?.city">
+            <dt>City</dt>
+            <dd>{{ user?.address?.city }}</dd>
+          </div>
+          <div class="info-row" *ngIf="user?.address?.state">
+            <dt>State / Province</dt>
+            <dd>{{ user?.address?.state }}</dd>
+          </div>
+          <div class="info-row" *ngIf="user?.address?.country">
+            <dt>Country</dt>
+            <dd>{{ user?.address?.country }}</dd>
+          </div>
+          <div class="info-row" *ngIf="user?.address?.postalCode">
+            <dt>Postal code</dt>
+            <dd>{{ user?.address?.postalCode }}</dd>
+          </div>
+        </dl>
+        <ng-template #noAddress>
+          <p class="empty-hint">No delivery address on file yet. Click "Edit profile" to add one.</p>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Edit form -->
+    <form *ngIf="editMode" #form="ngForm" (ngSubmit)="saveChanges(form)" class="profile-form">
+      <div class="profile-card">
+        <h2>Personal information</h2>
+        <div class="field-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Full name</mat-label>
+            <input matInput name="name" [(ngModel)]="editData.name" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone number</mat-label>
+            <input matInput type="tel" name="phone" [(ngModel)]="editData.phone">
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput [value]="user?.email" disabled>
+        </mat-form-field>
+      </div>
+
+      <div class="profile-card">
+        <h2>Delivery address</h2>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Street address</mat-label>
+          <input matInput name="street" [(ngModel)]="editData.address.street">
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ loadingLocations ? 'Loading countries…' : 'Country' }}</mat-label>
+            <mat-select name="country" [(ngModel)]="selectedCountryIso" (selectionChange)="onCountryChange($event.value)" [disabled]="loadingLocations">
+              <mat-option *ngFor="let country of countries" [value]="country.isoCode">{{ country.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>State / Province</mat-label>
+            <mat-select name="state" [(ngModel)]="selectedStateIso" (selectionChange)="onStateChange($event.value)" [disabled]="!states.length">
+              <mat-option *ngFor="let state of states" [value]="state.isoCode">{{ state.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" *ngIf="!cityDataUnavailable">
+            <mat-label>City</mat-label>
+            <mat-select name="city" [(ngModel)]="editData.address.city" [disabled]="!cities.length">
+              <mat-option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" *ngIf="cityDataUnavailable">
+            <mat-label>City</mat-label>
+            <input matInput name="city" [(ngModel)]="editData.address.city">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Postal code</mat-label>
+            <input matInput name="postalCode" [(ngModel)]="editData.address.postalCode">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="optional-heading">
+          <span>Change password</span>
+          <span class="optional-tag">Optional</span>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Current password</mat-label>
+          <input matInput [type]="hideCurrent ? 'password' : 'text'" name="currentPassword" [(ngModel)]="passwordForm.currentPassword">
+          <button mat-icon-button matSuffix type="button" (click)="hideCurrent = !hideCurrent" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideCurrent">
+            <mat-icon>{{hideCurrent ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline">
+            <mat-label>New password</mat-label>
+            <input matInput [type]="hideNew ? 'password' : 'text'" name="newPassword" [(ngModel)]="passwordForm.newPassword">
+            <button mat-icon-button matSuffix type="button" (click)="hideNew = !hideNew" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideNew">
+              <mat-icon>{{hideNew ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm new password</mat-label>
+            <input matInput [type]="hideConfirmNew ? 'password' : 'text'" name="confirmNewPassword" [(ngModel)]="passwordForm.confirmPassword">
+            <button mat-icon-button matSuffix type="button" (click)="hideConfirmNew = !hideConfirmNew" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideConfirmNew">
+              <mat-icon>{{hideConfirmNew ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || saving">{{ saving ? 'Saving…' : 'Save changes' }}</button>
       </div>
     </form>
-</mat-card>
+
+  </div>
+
+  <ng-template #loadingTpl>
+    <div class="profile-loading">Loading your profile…</div>
+  </ng-template>
 </div>

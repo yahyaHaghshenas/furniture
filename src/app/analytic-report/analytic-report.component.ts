@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SALES_DATA } from '../mock-data';
 import { Chart, registerables } from 'chart.js';
-import { Router } from '@angular/router';
 
 interface SalestDataItem {
   label: string;
@@ -15,7 +14,6 @@ interface SalestDataItem {
 })
 export class AnalyticReportComponent implements OnInit {
   barChartData = SALES_DATA;
-  constructor(private router: Router) { }
   ngOnInit(): void {
 
     
@@ -54,10 +52,6 @@ export class AnalyticReportComponent implements OnInit {
     } else {
       console.error("Canvas context not found");
     }
-  }
-
-  dash(){
-    this.router.navigate(['/admin-dash']);
   }
 
 }

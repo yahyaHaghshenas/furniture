@@ -1,42 +1,46 @@
-<header class="app-header">
-  <div class="left">
-    <!-- <img src="path/to/logo.png" alt="Site Logo"> -->
-    <p><a href="/products">FurniStore</a></p>
-  </div>
-  <div class="right">
-    <button mat-button (click)="dash()">Admin Dashboard</button>
-  </div>
-</header>
-<div class="login-container">
-  <div class="photo-container">
-    
+<div class="auth-page">
+  <div class="brand-panel">
+    <div class="brand-content">
+      <a href="/products" class="brand-logo">FurniStore</a>
+      <h1>Furnish your life, beautifully.</h1>
+      <p>Discover pieces that turn a house into a home.</p>
+    </div>
   </div>
 
-  <mat-card>
-    <form class="login-form">
-      <div>
-        <mat-form-field>
-          <input matInput placeholder="Please enter your email" type="email">
-        </mat-form-field>
+  <div class="form-panel">
+    <div class="form-wrapper">
+      <h2>Sign in to FurniStore</h2>
+      <p class="subtitle">Enter your details to access your account</p>
+
+      <div class="google-button-container">
+        <div #googleButtonRef></div>
       </div>
-      <div>
-        <mat-form-field>
-        
-          <mat-label>Enter your password</mat-label>
-          <input matInput [type]="hide ? 'password' : 'text'">
-          <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+
+      <div class="divider">
+        <span>or continue with email</span>
+      </div>
+
+      <form #form="ngForm" (ngSubmit)="login(form)" class="login-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" [(ngModel)]="credentials.email" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hide ? 'password' : 'text'" name="password" [(ngModel)]="credentials.password" required>
+          <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
             <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
-          </button>        
+          </button>
         </mat-form-field>
-      </div>
-      <div class="sign-buttons">
-        <button mat-raised-button color="primary" (click)="order()">Sign In</button>
-        <button mat-raised-button color="primary" (click)="signup()">Sign Up</button>
-      </div>
-      <p class="center"><a href="/admin-dash">Forgot Password?</a></p>
-    </form>
-</mat-card>
+
+        <button mat-raised-button color="primary" type="submit" class="submit-button" [disabled]="form.invalid">Sign In</button>
+      </form>
+
+      <p class="signup-prompt">
+        Don't have an account?
+        <button type="button" class="link-button" (click)="signup()">Sign up</button>
+      </p>
+    </div>
+  </div>
 </div>
-
-
-  

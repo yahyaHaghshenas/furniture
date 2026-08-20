@@ -7,12 +7,14 @@ import { OrdersComponent } from './orders/orders.component';
 import { NearestStoreComponent } from './nearest-store/nearest-store.component';
 import { SignupComponent } from './signup/signup.component';
 import { AdminDashComponent } from './admin-dash/admin-dash.component';
+import { AdminHomeComponent } from './admin-dash/admin-home/admin-home.component';
 import { AddProductComponent } from './admin-dash/add-product/add-product.component';
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
+import { CategoriesComponent } from './admin-dash/categories/categories.component';
 import { PaymentComponent } from './payment/payment.component';
 import { OrderComponent } from './order/order.component';
 import { CartComponent } from './cart/cart.component';
-import { AnalyticReportComponent } from './analytic-report/analytic-report.component';
+import { adminGuard } from './guards/admin.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: '/products', pathMatch: 'full' }, // Default route
@@ -22,13 +24,15 @@ const routes: Routes = [
   { path: 'orders', component: OrdersComponent},
   { path: 'nearest-store', component: NearestStoreComponent},
   { path: 'signup', component: SignupComponent},
-  { path: 'admin-dash', component: AdminDashComponent},
-  { path: 'admin-dash/add-product', component: AddProductComponent},
-  { path: 'admin-dash/edit-product/:id', component: EditProductComponent},
+  { path: 'admin-dash', component: AdminHomeComponent, canActivate: [adminGuard]},
+  { path: 'admin-dash/products', component: AdminDashComponent, canActivate: [adminGuard]},
+  { path: 'admin-dash/add-product', component: AddProductComponent, canActivate: [adminGuard]},
+  { path: 'admin-dash/edit-product/:id', component: EditProductComponent, canActivate: [adminGuard]},
+  { path: 'admin-dash/categories', component: CategoriesComponent, canActivate: [adminGuard]},
   { path: 'payment', component: PaymentComponent},
   { path: 'order', component: OrderComponent},
   { path: 'cart', component: CartComponent},
-  { path: 'analytic-report', component: AnalyticReportComponent},
+  { path: 'analytic-report', loadChildren: () => import('./analytic-report/analytic-report.module').then(m => m.AnalyticReportModule) },
   { path: 'order/:id', component: OrderComponent },
 
 ];

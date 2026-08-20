@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { CategoryService } from '../../services/category.service';
 import { Product } from '../../models/product';
 
 @Component({
@@ -8,25 +9,39 @@ import { Product } from '../../models/product';
   templateUrl: './add-product.component.html',
   styleUrl: './add-product.component.css'
 })
-export class AddProductComponent {
+export class AddProductComponent implements OnInit {
 
   product: Partial<Product> = {
     name: '',
     description: '',
     price: undefined,
     imageUrl: '',
+    category: '',
   };
 
-  constructor(private router: Router, private productService: ProductService) { }
+  categories: any[] = [];
+
+  constructor(
+    private router: Router,
+    private productService: ProductService,
+    private categoryService: CategoryService,
+  ) { }
+
+  ngOnInit(): void {
+    this.categoryService.getCategories().subscribe({
+      next: (categories) => this.categories = categories,
+      error: (error) => console.error('Error loading categories:', error),
+    });
+  }
 
   save() {
     this.productService.createProduct(this.product).subscribe({
-      next: () => this.router.navigate(['/admin-dash']),
+      next: () => this.router.navigate(['/admin-dash/products']),
       error: (error) => console.error('Error creating product:', error),
     });
   }
 
   cancel() {
-    this.router.navigate(['/admin-dash']);
+    this.router.navigate(['/admin-dash/products']);
   }
 }

@@ -17,26 +17,28 @@ import { ProfileComponent } from './profile/profile.component';
 import { OrdersComponent } from './orders/orders.component';
 import { NearestStoreComponent } from './nearest-store/nearest-store.component';
 import { SignupComponent } from './signup/signup.component';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { AdminDashComponent } from './admin-dash/admin-dash.component';
-import { GoogleMapsModule } from '@angular/google-maps';
+import { AdminHomeComponent } from './admin-dash/admin-home/admin-home.component';
 import {MatIconModule} from '@angular/material/icon';
 import { PaymentComponent } from './payment/payment.component';
 import { OrderComponent } from './order/order.component';
 import {MatSidenav, MatSidenavModule} from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-import { AnalyticReportComponent } from './analytic-report/analytic-report.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { ProductService } from './services/product.service';
 import { Product } from './models/product';
 import { FormsModule } from '@angular/forms';
 import { AddProductComponent } from './admin-dash/add-product/add-product.component';
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
+import { CategoriesComponent } from './admin-dash/categories/categories.component';
 import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { CartComponent } from './cart/cart.component';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSelectModule } from '@angular/material/select';
+import { AdminHeaderComponent } from './shared/admin-header/admin-header.component';
 
 @NgModule({
   declarations: [
@@ -49,12 +51,13 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     NearestStoreComponent,
     SignupComponent,
     AdminDashComponent,
+    AdminHomeComponent,
     PaymentComponent,
     OrderComponent,
-    AnalyticReportComponent,
     ProductsComponent,
     AddProductComponent,
     EditProductComponent,
+    CategoriesComponent,
     ConfirmDialogComponent,
     CartComponent,
 
@@ -68,9 +71,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatCardModule, 
     MatGridListModule,
     MatMenuModule,
-    MatDatepickerModule,
     MatIconModule,
-    GoogleMapsModule,
     MatSidenav,
     MatSidenavModule,
     MatListModule,
@@ -78,11 +79,14 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     FormsModule,
     MatDialogModule,
     MatBadgeModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatSelectModule,
+    AdminHeaderComponent
   ],
   providers: [
     ProductService,
-    provideAnimationsAsync()
+    provideAnimationsAsync(),
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
   ],
   bootstrap: [AppComponent]
 })

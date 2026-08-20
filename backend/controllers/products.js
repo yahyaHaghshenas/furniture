@@ -5,7 +5,8 @@ const { ObjectId } = require('mongodb');
 const getAllProducts = async (req, res) => {
   try {
     const db = getDb();
-    const products = await db.collection('products').find().toArray();
+    const filter = req.query.category ? { category: req.query.category } : {};
+    const products = await db.collection('products').find(filter).toArray();
     res.json(products);
   } catch (error) {
     console.error('Error getting products:', error);
@@ -38,7 +39,8 @@ const createProduct = async (req, res) => {
       name: req.body.name,
       description: req.body.description,
       price: req.body.price,
-      imageUrl: req.body.imageUrl
+      imageUrl: req.body.imageUrl,
+      category: req.body.category
     };
     const result = await db.collection('products').insertOne(product);
     res.status(201).json({ _id: result.insertedId, ...product });
@@ -57,7 +59,8 @@ const updateProduct = async (req, res) => {
       name: req.body.name,
       description: req.body.description,
       price: req.body.price,
-      imageUrl: req.body.imageUrl
+      imageUrl: req.body.imageUrl,
+      category: req.body.category
     };
     const result = await db.collection('products').updateOne(
       { _id: new ObjectId(productId) },

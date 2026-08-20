@@ -1,37 +1,209 @@
-.signup-container {
-    display: flex;
-    justify-content: center;
-    /* align-items: center; */
-    height: auto;
-    margin-top: 10%;
+:host {
+  display: block;
+}
+
+.profile-page {
+  min-height: calc(100vh - 60px);
+  background: #fafafa;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.profile-loading {
+  text-align: center;
+  color: #666;
+  padding: 4rem 0;
+}
+
+.profile-shell {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, #1a1a2e, #3f3f8f);
+  border-radius: 16px;
+  padding: 2rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-info h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.hero-email {
+  margin: 0.2rem 0 0.6rem;
+  opacity: 0.85;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.role-chip {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.role-chip.role-admin {
+  background: #ffb74d;
+  color: #3a2400;
+}
+
+.member-since {
+  opacity: 0.75;
+}
+
+.edit-toggle {
+  flex-shrink: 0;
+  background: #fff;
+  color: #1a1a2e;
+}
+
+.edit-toggle mat-icon {
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.profile-grid,
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.profile-card h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.info-list {
+  margin: 0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row dt {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.info-row dd {
+  margin: 0;
+  color: #1a1a2e;
+  font-weight: 500;
+  text-align: right;
+}
+
+.info-row dd.empty {
+  color: #aaa;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.empty-hint {
+  color: #888;
+  margin: 0;
+}
+
+.profile-form mat-form-field {
+  width: 100%;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.field-row mat-form-field {
+  flex: 1 1 200px;
+}
+
+.optional-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  color: #1a1a2e;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.optional-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #6a6ab8;
+  background: rgba(63, 63, 143, 0.12);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .profile-hero {
+    flex-wrap: wrap;
   }
-  
-  .signup-card {
-    width: 60%;
-    padding: 20px;
-  }
-  
-  .form-container {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  .column {
-    flex: 1;
-    padding-right: 10px;
-  }
-  
-  .signup-button {
-    margin-top: 20px;
-    text-align: center;
-  }
-  
-  mat-form-field{
+
+  .edit-toggle {
     width: 100%;
-    margin-right: 2%;
-    margin-left: 2%;
+    justify-content: center;
   }
-  
-  .signup-form{
-    padding: 2%;
-  }
+}

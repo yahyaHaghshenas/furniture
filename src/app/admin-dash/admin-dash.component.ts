@@ -20,20 +20,36 @@ export class AdminDashComponent implements OnInit {
   ) { }
 
   products: Product[] = [];
+  filteredProducts: Product[] = [];
+  searchTerm = '';
+  loading = true;
 
   ngOnInit(): void {
     this.loadProducts();
   }
 
   loadProducts() {
+    this.loading = true;
     this.productService.getProducts().subscribe({
-      next: (products) => this.products = products,
-      error: (error) => console.error('Error loading products:', error),
+      next: (products) => {
+        this.products = products;
+        this.applyFilter();
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading products:', error);
+        this.loading = false;
+      },
     });
   }
 
-  analytic() {
-    this.router.navigate(['/analytic-report']);
+  applyFilter(): void {
+    const term = this.searchTerm.trim().toLowerCase();
+    this.filteredProducts = term
+      ? this.products.filter(product =>
+          product.name.toLowerCase().includes(term) ||
+          (product.category || '').toLowerCase().includes(term))
+      : this.products;
   }
 
   addProduct() {

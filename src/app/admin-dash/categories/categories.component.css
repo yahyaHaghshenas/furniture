@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.admin-page {
+  margin-left: 250px;
+  min-height: 100vh;
+  background: #f7f7fb;
+  box-sizing: border-box;
+  padding: 2.5rem 2.5rem 4rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.page-subtitle {
+  margin: 0 0 2rem;
+  color: #777;
+}
+
+.form-shell {
+  display: flex;
+  justify-content: center;
+}
+
+.categories-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 2rem;
+  border-radius: 14px !important;
+}
+
+.add-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.add-form mat-form-field {
+  flex: 1;
+}
+
+.add-form button {
+  margin-top: 0.4rem;
+}
+
+.add-form button mat-icon {
+  vertical-align: middle;
+  margin-right: 0.2rem;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-name {
+  flex: 1;
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+.edit-field {
+  flex: 1;
+}
+
+.empty-state {
+  color: #888;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .admin-page {
+    margin-left: 0;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+}

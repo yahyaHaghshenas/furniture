@@ -1,19 +1,4 @@
-<header class="app-header">
-    <div class="left">
-      <!-- <img src="path/to/logo.png" alt="Site Logo"> -->
-      <p><a href="/products">FurniStore</a></p>
-      
-    </div>
-    <div class="right">
-        <mat-menu #profileMenu="matMenu">
-            <button mat-menu-item (click)="dash()">Dashboard</button>
-            <button mat-menu-item routerLink="/login">Sign Out</button>
-        </mat-menu>
-        <button mat-icon-button [matMenuTriggerFor]="profileMenu">
-            <i class="fas fa-user"></i>
-        </button>
-    </div>
-  </header>
+<app-admin-header></app-admin-header>
 
 <div style="text-align: center; margin-top: 3%;">
     <h1>January 2024 Sale Summary</h1>

@@ -1,0 +1,43 @@
+<aside class="admin-sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-mark">F</span>
+    <div>
+      <div class="brand-name">FurniStore</div>
+      <div class="brand-sub">Admin panel</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/admin-dash" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </a>
+    <a routerLink="/admin-dash/products" routerLinkActive="active" class="nav-link">
+      <mat-icon>inventory_2</mat-icon>
+      Products
+    </a>
+    <a routerLink="/admin-dash/add-product" routerLinkActive="active" class="nav-link">
+      <mat-icon>add_box</mat-icon>
+      Add product
+    </a>
+    <a routerLink="/admin-dash/categories" routerLinkActive="active" class="nav-link">
+      <mat-icon>sell</mat-icon>
+      Categories
+    </a>
+    <a routerLink="/analytic-report" routerLinkActive="active" class="nav-link">
+      <mat-icon>bar_chart</mat-icon>
+      Analytics
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="/products" class="nav-link muted">
+      <mat-icon>storefront</mat-icon>
+      Back to store
+    </a>
+    <button type="button" class="nav-link muted as-button" (click)="signOut()">
+      <mat-icon>logout</mat-icon>
+      Sign out
+    </button>
+  </div>
+</aside>

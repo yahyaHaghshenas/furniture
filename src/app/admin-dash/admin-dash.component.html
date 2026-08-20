@@ -1,69 +1,56 @@
+<app-admin-header></app-admin-header>
 
-<header class="app-header">
-    <div class="left">
-        <button mat-icon-button (click)="sidenav.toggle()">
-            <mat-icon>menu</mat-icon>
-          </button>
-      <!-- <img src="path/to/logo.png" alt="Site Logo"> -->
-      <!-- <p><a href="/products">FurniStore</a></p> -->
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1>Products</h1>
+      <p class="page-subtitle">{{ products.length }} product{{ products.length === 1 ? '' : 's' }} in your catalog</p>
     </div>
-    <div class="search-container">
-      <input type="text" class="search-input" placeholder="Search...">
-      <button class="search-button">
-          <i class="fa-solid fa-magnifying-glass"></i>
-      </button>
-    </div>
+    <button mat-raised-button color="primary" (click)="addProduct()">
+      <mat-icon>add</mat-icon>
+      Add product
+    </button>
+  </div>
 
-    <div class="right">
-      <mat-menu #profileMenu="matMenu">
-        <button mat-menu-item routerLink="/login">Sign Out</button>
-      </mat-menu>
-      <button mat-icon-button [matMenuTriggerFor]="profileMenu">
-        <i class="fas fa-user"></i>
-      </button>
-      
-    </div>
-  </header>
-<mat-sidenav-container style="height: 100vh;">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search products</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()" placeholder="Search by name or category">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
 
-
-      <!-- Side navigation -->
-      <mat-sidenav #sidenav mode="side" opened style="z-index: 2;" >
-        <mat-nav-list>
-          <a mat-list-item href="/products" >Home</a>
-          <a mat-list-item (click)="addProduct()" >Add a product</a>
-          <a mat-list-item href="./analytic-report" >Analytic report</a>
-        </mat-nav-list>
-      </mat-sidenav>
-
-      <mat-sidenav-content>
-
-      <div class="product-list">
-        <ul>
-          <li *ngFor="let product of products" class="product-item" style="margin-bottom: 2%;">
-            <div class="product-info">
-                <img [src]="product.imageUrl" alt="{{ product.name }}" class="product-image">
-                <h5 style="margin-left: 2%; margin-top: 8%;">{{ product.name }}</h5>
-            </div>
-            <div class="desc">
-                <p>
-                    {{ product.description }}
-                </p>
-            </div>
-            <div class="price">
-                <p>${{ product.price }}</p>
-            </div>
-            <div class="product-actions">
-            <button mat-icon-button (click)="editProduct(product)" >
-                <mat-icon>edit</mat-icon>
-            </button>
-            <button mat-icon-button (click)="deleteProduct(product)" >
-                <mat-icon>delete</mat-icon>
-            </button>
-            </div>
-          </li>
-        </ul>
+  <div class="product-grid" *ngIf="filteredProducts.length; else emptyState">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+      <img [src]="product.imageUrl" alt="{{ product.name }}" class="product-image">
+      <div class="product-body">
+        <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
       </div>
-    </mat-sidenav-content>
-  </mat-sidenav-container>
-  
+      <div class="product-footer">
+        <span class="product-price">${{ product.price }}</span>
+        <div class="product-actions">
+          <button mat-icon-button (click)="editProduct(product)" aria-label="Edit product">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteProduct(product)" aria-label="Delete product">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state" *ngIf="!loading">
+      <mat-icon>inventory_2</mat-icon>
+      <p *ngIf="products.length">No products match "{{ searchTerm }}".</p>
+      <p *ngIf="!products.length">No products yet. Add your first product to get started.</p>
+      <button mat-raised-button color="primary" (click)="addProduct()" *ngIf="!products.length">
+        <mat-icon>add</mat-icon>
+        Add product
+      </button>
+    </div>
+  </ng-template>
+</div>
