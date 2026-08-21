@@ -18,10 +18,12 @@
       <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()" placeholder="Search by name or category">
       <mat-icon matSuffix>search</mat-icon>
     </mat-form-field>
+    <p class="reorder-hint" *ngIf="searchTerm">Clear search to reorder products</p>
   </div>
 
-  <div class="product-grid" *ngIf="filteredProducts.length; else emptyState">
-    <div class="product-card" *ngFor="let product of filteredProducts">
+  <div class="product-grid" cdkDropList [cdkDropListSortingDisabled]="true" [cdkDropListDisabled]="!!searchTerm" (cdkDropListDropped)="onDrop($event)" *ngIf="filteredProducts.length; else emptyState">
+    <div class="product-card" *ngFor="let product of filteredProducts" cdkDrag>
+      <mat-icon cdkDragHandle class="drag-handle" *ngIf="!searchTerm">drag_indicator</mat-icon>
       <img [src]="product.imageUrl" alt="{{ product.name }}" class="product-image">
       <div class="product-body">
         <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>

@@ -6,7 +6,7 @@ const getAllProducts = async (req, res) => {
   try {
     const db = getDb();
     const filter = req.query.category ? { category: req.query.category } : {};
-    const products = await db.collection('products').find(filter).toArray();
+    const products = await db.collection('products').find(filter).sort({ sortOrder: 1 }).toArray();
     res.json(products);
   } catch (error) {
     console.error('Error getting products:', error);
@@ -40,7 +40,8 @@ const createProduct = async (req, res) => {
       description: req.body.description,
       price: req.body.price,
       imageUrl: req.body.imageUrl,
-      category: req.body.category
+      category: req.body.category,
+      sortOrder: Date.now()
     };
     const result = await db.collection('products').insertOne(product);
     res.status(201).json({ _id: result.insertedId, ...product });
@@ -94,10 +95,35 @@ const deleteProduct = async (req, res) => {
   }
 };
 
+// Persist a new display order for products
+const reorderProducts = async (req, res) => {
+  try {
+    const db = getDb();
+    const order = req.body.order;
+    if (!Array.isArray(order) || !order.length) {
+      return res.status(400).json({ error: 'order must be a non-empty array of product ids' });
+    }
+
+    const operations = order.map((id, index) => ({
+      updateOne: {
+        filter: { _id: new ObjectId(id) },
+        update: { $set: { sortOrder: index } },
+      },
+    }));
+
+    await db.collection('products').bulkWrite(operations);
+    res.json({ message: 'Order updated' });
+  } catch (error) {
+    console.error('Error reordering products:', error);
+    res.status(500).json({ error: 'An error occurred' });
+  }
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
+  reorderProducts,
 };

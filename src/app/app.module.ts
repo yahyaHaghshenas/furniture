@@ -39,6 +39,7 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { AdminHeaderComponent } from './shared/admin-header/admin-header.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 @NgModule({
   declarations: [
@@ -81,7 +82,8 @@ import { AdminHeaderComponent } from './shared/admin-header/admin-header.compone
     MatBadgeModule,
     MatSnackBarModule,
     MatSelectModule,
-    AdminHeaderComponent
+    AdminHeaderComponent,
+    DragDropModule
   ],
   providers: [
     ProductService,

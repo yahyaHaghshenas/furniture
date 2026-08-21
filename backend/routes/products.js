@@ -6,6 +6,9 @@ const { authenticate, requireAdmin } = require('../middleware/auth');
 // Get all products
 router.get('/', productController.getAllProducts);
 
+// Persist a new display order for products
+router.put('/reorder', authenticate, requireAdmin, productController.reorderProducts);
+
 // Get a single product by ID
 router.get('/:id', productController.getProductById);
 

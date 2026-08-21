@@ -34,4 +34,8 @@ export class ProductService {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<any>(url);
   }
+
+  reorderProducts(orderedIds: string[]): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/reorder`, { order: orderedIds });
+  }
 }

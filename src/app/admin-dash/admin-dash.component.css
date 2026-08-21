@@ -44,6 +44,12 @@
   max-width: 420px;
 }
 
+.reorder-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: #888;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -51,6 +57,7 @@
 }
 
 .product-card {
+  position: relative;
   background: #fff;
   border-radius: 14px;
   overflow: hidden;
@@ -63,6 +70,37 @@
 .product-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(26, 26, 46, 0.1);
+}
+
+.drag-handle {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 1;
+  color: #fff;
+  background: rgba(26, 26, 46, 0.45);
+  border-radius: 50%;
+  padding: 0.2rem;
+  cursor: grab;
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 12px 28px rgba(26, 26, 46, 0.25);
+  border-radius: 14px;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+  border: 2px dashed #3f51b5;
+  border-radius: 14px;
+}
+
+.cdk-drag-animating {
+  transition: transform 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.product-grid.cdk-drop-list-dragging .product-card:not(.cdk-drag-placeholder) {
+  transition: transform 0.2s cubic-bezier(0, 0, 0.2, 1);
 }
 
 .product-image {
