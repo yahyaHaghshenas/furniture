@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { OrderService } from '../services/order.service';
 
 @Component({
   selector: 'app-orders',
@@ -8,22 +8,21 @@ import { Router } from '@angular/router';
 })
 export class OrdersComponent implements OnInit {
 
-  rating: number = 0;
+  orders: any[] = [];
+  loading = true;
 
-  constructor(private router: Router) { }
+  constructor(private orderService: OrderService) { }
 
   ngOnInit(): void {
+    this.orderService.getOrders().subscribe({
+      next: (orders) => {
+        this.orders = orders;
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading orders:', error);
+        this.loading = false;
+      },
+    });
   }
-
- 
-
-  Payment() {
-   
-    this.router.navigate(['/payment']);
-  }
-
-    rateProduct(rating: number): void {
-    this.rating = rating;
-  }
-
 }

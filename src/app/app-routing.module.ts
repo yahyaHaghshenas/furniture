@@ -14,14 +14,16 @@ import { CategoriesComponent } from './admin-dash/categories/categories.componen
 import { PaymentComponent } from './payment/payment.component';
 import { OrderComponent } from './order/order.component';
 import { CartComponent } from './cart/cart.component';
+import { CheckoutComponent } from './checkout/checkout.component';
 import { adminGuard } from './guards/admin.guard';
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: '/products', pathMatch: 'full' }, // Default route
   { path: 'login', component: LoginComponent },
   { path: 'products', component: ProductsComponent },
   { path: 'profile', component: ProfileComponent },
-  { path: 'orders', component: OrdersComponent},
+  { path: 'orders', component: OrdersComponent, canActivate: [authGuard]},
   { path: 'nearest-store', component: NearestStoreComponent},
   { path: 'signup', component: SignupComponent},
   { path: 'admin-dash', component: AdminHomeComponent, canActivate: [adminGuard]},
@@ -29,7 +31,8 @@ const routes: Routes = [
   { path: 'admin-dash/add-product', component: AddProductComponent, canActivate: [adminGuard]},
   { path: 'admin-dash/edit-product/:id', component: EditProductComponent, canActivate: [adminGuard]},
   { path: 'admin-dash/categories', component: CategoriesComponent, canActivate: [adminGuard]},
-  { path: 'payment', component: PaymentComponent},
+  { path: 'checkout', component: CheckoutComponent, canActivate: [authGuard]},
+  { path: 'payment', component: PaymentComponent, canActivate: [authGuard]},
   { path: 'order', component: OrderComponent},
   { path: 'cart', component: CartComponent},
   { path: 'analytic-report', loadChildren: () => import('./analytic-report/analytic-report.module').then(m => m.AnalyticReportModule) },

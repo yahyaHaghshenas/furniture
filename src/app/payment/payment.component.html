@@ -14,6 +14,21 @@
     <div class="amount">
         <h4>Total Amount to Pay: ${{ total | number:'1.2-2' }}</h4>
     </div>
+
+    <div class="fulfillment-summary" *ngIf="fulfillment">
+        <h5>{{ fulfillment.method === 'delivery' ? 'Delivery' : 'Pickup' }}</h5>
+        <p>{{ fulfillment.scheduledDate }} &middot; {{ fulfillment.timeWindow | titlecase }}</p>
+        <p *ngIf="fulfillment.method === 'delivery' && fulfillment.address">
+            {{ fulfillment.address.street }}, {{ fulfillment.address.city }}<span *ngIf="fulfillment.address.state">, {{ fulfillment.address.state }}</span>, {{ fulfillment.address.country }}
+        </p>
+        <p *ngIf="fulfillment.method === 'delivery' && fulfillment.phone">Contact: {{ fulfillment.phone }}</p>
+        <p *ngIf="fulfillment.method === 'pickup' && fulfillment.pickupLocation">
+            {{ fulfillment.pickupLocation.name }} — {{ fulfillment.pickupLocation.address }}
+        </p>
+        <p *ngIf="fulfillment.instructions">Notes: {{ fulfillment.instructions }}</p>
+        <a routerLink="/checkout">Edit</a>
+    </div>
+
     <div class="info">
         <h5>Please do not refresh the browser</h5>
     </div>

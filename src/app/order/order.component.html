@@ -1,19 +1,98 @@
 <app-header></app-header>
-<div class="container">
-  <div class="product-container">
-    <div class="product" *ngIf="product">
-      <h2 class="product-title" style="color: rgb(35, 35, 105);">{{ product.name }}</h2>
-      <img class="product-img" [src]="product.imageUrl" alt="Furniture Image">
-      <p><strong style="color: rgb(35, 35, 105);">Product Description:</strong></p>
-      <p class="product-description">{{ product.description }}</p>
-      <!-- <p><strong style="color: rgb(35, 35, 105);">Size:</strong> {{ product.size }}</p>
-      <p><strong style="color: rgb(35, 35, 105);">Material:</strong> {{ product.material }}</p> -->
-      <div class="order">
-        <p class="product-price">${{ product.price }}</p>
-        <label for="quantity">Quantity:</label>
-        <input id="quantity" type="number" min="1" [(ngModel)]="quantity" class="quantity-input">
-        <button mat-raised-button color="accent" (click)="addToCart()">Add to Cart</button>
+
+<div class="detail-page" *ngIf="product && !loading">
+  <nav class="breadcrumb">
+    <a routerLink="/products">Home</a>
+    <mat-icon>chevron_right</mat-icon>
+    <ng-container *ngIf="product.category">
+      <a [routerLink]="['/products']" [queryParams]="{ category: product.category }">{{ product.category }}</a>
+      <mat-icon>chevron_right</mat-icon>
+    </ng-container>
+    <span class="current">{{ product.name }}</span>
+  </nav>
+
+  <div class="detail-grid">
+    <div class="gallery">
+      <div
+        class="gallery-main"
+        (mousemove)="onZoomMove($event)"
+        (mouseenter)="zooming = true"
+        (mouseleave)="zooming = false"
+        (click)="openLightbox()">
+        <img
+          [src]="activeImage"
+          alt="{{ product.name }}"
+          [style.transform]="zooming ? 'scale(1.7)' : 'scale(1)'"
+          [style.transformOrigin]="zoomOrigin">
+        <button mat-mini-fab class="zoom-btn" (click)="openLightbox(); $event.stopPropagation()" aria-label="Open full-size image">
+          <mat-icon>zoom_in</mat-icon>
+        </button>
+      </div>
+
+      <div class="gallery-thumbs" *ngIf="galleryImages.length > 1">
+        <button
+          type="button"
+          class="thumb"
+          *ngFor="let image of galleryImages"
+          [class.active]="image === activeImage"
+          (click)="activeImage = image">
+          <img [src]="image" alt="{{ product.name }} thumbnail">
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-info">
+      <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
+      <h1>{{ product.name }}</h1>
+      <p class="detail-price">${{ product.price }}</p>
+      <p class="detail-description">{{ product.description }}</p>
+
+      <div class="specs" *ngIf="product.attributes?.length">
+        <h2>Specifications</h2>
+        <dl class="specs-list">
+          <div class="specs-row" *ngFor="let attribute of product.attributes">
+            <dt>{{ attribute.key }}</dt>
+            <dd>{{ attribute.value }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="purchase-row">
+        <div class="qty-stepper">
+          <button mat-icon-button type="button" (click)="decrementQty()" [disabled]="quantity <= 1" aria-label="Decrease quantity">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <input type="number" min="1" [(ngModel)]="quantity" aria-label="Quantity">
+          <button mat-icon-button type="button" (click)="incrementQty()" aria-label="Increase quantity">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <button mat-raised-button color="primary" class="add-to-cart-btn" (click)="addToCart()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to Cart
+        </button>
       </div>
     </div>
   </div>
+
+  <section class="related" *ngIf="relatedProducts.length">
+    <h2>You might also like</h2>
+    <div class="related-grid">
+      <a class="related-card" *ngFor="let related of relatedProducts" [routerLink]="['/order', related._id]">
+        <img [src]="related.imageUrl" alt="{{ related.name }}">
+        <div class="related-info">
+          <span class="related-name">{{ related.name }}</span>
+          <span class="related-price">${{ related.price }}</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="detail-loading" *ngIf="loading">Loading product…</div>
+
+<div class="detail-not-found" *ngIf="notFound">
+  <mat-icon>search_off</mat-icon>
+  <p>We couldn't find that product.</p>
+  <a routerLink="/products">Back to shop</a>
 </div>

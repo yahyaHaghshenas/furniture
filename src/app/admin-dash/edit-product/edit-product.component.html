@@ -36,11 +36,55 @@
         </div>
 
         <mat-form-field appearance="outline">
-          <mat-label>Image URL</mat-label>
+          <mat-label>Cover image URL</mat-label>
           <input matInput name="imageUrl" [(ngModel)]="product.imageUrl" required>
         </mat-form-field>
 
         <img *ngIf="product.imageUrl" [src]="product.imageUrl" alt="Preview" class="image-preview">
+
+        <div class="dynamic-section">
+          <div class="dynamic-heading">
+            <span>Gallery images</span>
+            <span class="optional-tag">Optional</span>
+          </div>
+          <div class="dynamic-row" *ngFor="let image of product.images; let i = index">
+            <mat-form-field appearance="outline">
+              <mat-label>Image {{ i + 1 }} URL</mat-label>
+              <input matInput [name]="'image-' + i" [(ngModel)]="product.images![i]" [ngModelOptions]="{standalone: true}">
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="removeImageField(i)" aria-label="Remove image">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <button mat-stroked-button type="button" (click)="addImageField()">
+            <mat-icon>add</mat-icon>
+            Add gallery image
+          </button>
+        </div>
+
+        <div class="dynamic-section">
+          <div class="dynamic-heading">
+            <span>Specifications</span>
+            <span class="optional-tag">Optional</span>
+          </div>
+          <div class="dynamic-row" *ngFor="let attribute of product.attributes; let i = index">
+            <mat-form-field appearance="outline">
+              <mat-label>Attribute</mat-label>
+              <input matInput [name]="'attr-key-' + i" [(ngModel)]="attribute.key" [ngModelOptions]="{standalone: true}" placeholder="e.g. Material">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Value</mat-label>
+              <input matInput [name]="'attr-value-' + i" [(ngModel)]="attribute.value" [ngModelOptions]="{standalone: true}" placeholder="e.g. Solid Oak">
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="removeAttributeField(i)" aria-label="Remove attribute">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <button mat-stroked-button type="button" (click)="addAttributeField()">
+            <mat-icon>add</mat-icon>
+            Add specification
+          </button>
+        </div>
 
         <div class="form-actions">
           <button mat-button type="button" (click)="cancel()">Cancel</button>

@@ -3,7 +3,9 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CartService } from '../services/cart.service';
 import { OrderService } from '../services/order.service';
+import { CheckoutService } from '../services/checkout.service';
 import { CartItem } from '../models/cart-item';
+import { FulfillmentDetails } from '../models/fulfillment';
 import { environment } from '../../environments/environment';
 
 @Component({
@@ -15,6 +17,7 @@ export class PaymentComponent implements OnInit, AfterViewInit {
 
   items: CartItem[] = [];
   total = 0;
+  fulfillment: FulfillmentDetails | null = null;
   orderConfirmed = false;
   confirmedOrderId: string | null = null;
 
@@ -23,6 +26,7 @@ export class PaymentComponent implements OnInit, AfterViewInit {
   constructor(
     private cartService: CartService,
     private orderService: OrderService,
+    private checkoutService: CheckoutService,
     private snackBar: MatSnackBar,
     private router: Router,
   ) { }
@@ -33,11 +37,17 @@ export class PaymentComponent implements OnInit, AfterViewInit {
 
     if (!this.items.length) {
       this.router.navigate(['/cart']);
+      return;
+    }
+
+    this.fulfillment = this.checkoutService.getDetails();
+    if (!this.fulfillment) {
+      this.router.navigate(['/checkout']);
     }
   }
 
   ngAfterViewInit(): void {
-    if (!this.items.length) {
+    if (!this.items.length || !this.fulfillment) {
       return;
     }
 
@@ -95,6 +105,7 @@ export class PaymentComponent implements OnInit, AfterViewInit {
         quantity: item.quantity,
       })),
       total: this.total,
+      fulfillment: this.fulfillment,
       paypal: {
         orderId: data.orderID,
         payerId: details.payer?.payer_id,
@@ -108,6 +119,7 @@ export class PaymentComponent implements OnInit, AfterViewInit {
         this.confirmedOrderId = res._id;
         this.orderConfirmed = true;
         this.cartService.clear();
+        this.checkoutService.clear();
       },
       error: (error) => {
         console.error('Error saving order:', error);

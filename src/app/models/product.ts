@@ -1,12 +1,16 @@
-export interface Product {
-    _id: string;
-    name: string;
-    description: string;
-    price: number;
-    imageUrl: string;
-    category?: string;
-    sortOrder?: number;
-  }
+export interface ProductAttribute {
+  key: string;
+  value: string;
+}
 
-  // size: string;
-    // material: string;
+export interface Product {
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl: string;
+  images?: string[];
+  attributes?: ProductAttribute[];
+  category?: string;
+  sortOrder?: number;
+}

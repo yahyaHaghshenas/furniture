@@ -40,6 +40,8 @@ const createProduct = async (req, res) => {
       description: req.body.description,
       price: req.body.price,
       imageUrl: req.body.imageUrl,
+      images: req.body.images,
+      attributes: req.body.attributes,
       category: req.body.category,
       sortOrder: Date.now()
     };
@@ -61,6 +63,8 @@ const updateProduct = async (req, res) => {
       description: req.body.description,
       price: req.body.price,
       imageUrl: req.body.imageUrl,
+      images: req.body.images,
+      attributes: req.body.attributes,
       category: req.body.category
     };
     const result = await db.collection('products').updateOne(

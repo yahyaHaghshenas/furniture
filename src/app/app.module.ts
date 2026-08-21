@@ -33,11 +33,14 @@ import { AddProductComponent } from './admin-dash/add-product/add-product.compon
 import { EditProductComponent } from './admin-dash/edit-product/edit-product.component';
 import { CategoriesComponent } from './admin-dash/categories/categories.component';
 import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.component';
+import { ImageLightboxComponent } from './shared/image-lightbox/image-lightbox.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { CartComponent } from './cart/cart.component';
+import { CheckoutComponent } from './checkout/checkout.component';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AdminHeaderComponent } from './shared/admin-header/admin-header.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 
@@ -60,7 +63,9 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     EditProductComponent,
     CategoriesComponent,
     ConfirmDialogComponent,
+    ImageLightboxComponent,
     CartComponent,
+    CheckoutComponent,
 
   ],
   imports: [
@@ -82,6 +87,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     MatBadgeModule,
     MatSnackBarModule,
     MatSelectModule,
+    MatButtonToggleModule,
     AdminHeaderComponent,
     DragDropModule
   ],

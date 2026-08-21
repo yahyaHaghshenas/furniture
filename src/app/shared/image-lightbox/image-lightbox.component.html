@@ -1,0 +1,17 @@
+<div class="lightbox">
+  <button mat-icon-button class="close-btn" (click)="close()" aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <button mat-icon-button class="nav-btn prev-btn" *ngIf="data.images.length > 1" (click)="prev()" aria-label="Previous image">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <img [src]="activeImage" [alt]="data.name" class="lightbox-image">
+
+  <button mat-icon-button class="nav-btn next-btn" *ngIf="data.images.length > 1" (click)="next()" aria-label="Next image">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+
+  <div class="lightbox-counter" *ngIf="data.images.length > 1">{{ index + 1 }} / {{ data.images.length }}</div>
+</div>

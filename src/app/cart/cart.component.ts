@@ -43,6 +43,6 @@ export class CartComponent {
   }
 
   checkout(): void {
-    this.router.navigate(['/payment']);
+    this.router.navigate(['/checkout']);
   }
 }

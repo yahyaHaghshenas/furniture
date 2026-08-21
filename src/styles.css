@@ -2,3 +2,13 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.lightbox-dialog-panel {
+  --mdc-dialog-container-color: transparent;
+  --mdc-dialog-container-elevation-shadow: none;
+}
+
+.lightbox-dialog-panel .mat-mdc-dialog-surface {
+  padding: 0;
+  overflow: visible;
+}

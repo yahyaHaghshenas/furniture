@@ -55,6 +55,57 @@
   margin: -0.5rem 0 1rem;
 }
 
+.dynamic-section {
+  background: #f7f7fb;
+  border-radius: 10px;
+  padding: 1rem 1rem 0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.dynamic-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  color: #1a1a2e;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.optional-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #6a6ab8;
+  background: rgba(63, 63, 143, 0.12);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.dynamic-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.dynamic-row mat-form-field {
+  flex: 1;
+}
+
+.dynamic-row button {
+  margin-top: 0.4rem;
+}
+
+.dynamic-section > button[mat-stroked-button] {
+  margin-bottom: 1rem;
+}
+
+.dynamic-section > button[mat-stroked-button] mat-icon {
+  vertical-align: middle;
+  margin-right: 0.2rem;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

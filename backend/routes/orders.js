@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const ordersController = require('../controllers/orders');
-const { authenticate, requireAdmin } = require('../middleware/auth');
+const { authenticate } = require('../middleware/auth');
 
-// Get all orders
-router.get('/', authenticate, requireAdmin, ordersController.getAllOrders);
+// Get orders — admins see all, customers see only their own
+router.get('/', authenticate, ordersController.getOrders);
 
-// Create a new order
-router.post('/', ordersController.createOrder);
+// Create a new order for the logged-in user
+router.post('/', authenticate, ordersController.createOrder);
 
 module.exports = router;

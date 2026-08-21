@@ -1,25 +1,56 @@
 <app-header></app-header>
-<div class="page-container">
-  <h1 style="text-align: center; margin-top: 2%; color: rgb(25, 78, 177);">Order History</h1>
-</div>
-  <div class="product-container">
-    <div class="product">
-      <h2 class="product-title" style="text-align: center; color: rgb(35, 35, 105);">Leather Sofa</h2>
-      <img class="product-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Furniture Image">
-      <p><Strong style="color: rgb(35, 35, 105);">Product Description: </Strong></p>
-      <p class="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed condimentum odio vel arcu ultricies, nec tempor metus convallis. </p>
-      <p><strong style="color: rgb(35, 35, 105);">Status:</strong> Delivered</p>
-      
-      <P style="text-align: center; color: rgb(35, 35, 105);"><strong>Rate the Product</strong> </P>
-      <div class="rating">
-        <mat-icon (click)="rateProduct(1)" [style.color]="rating >= 1 ? 'gold' : 'gray'">star</mat-icon>
-        <mat-icon (click)="rateProduct(2)" [style.color]="rating >= 2 ? 'gold' : 'gray'">star</mat-icon>
-        <mat-icon (click)="rateProduct(3)" [style.color]="rating >= 3 ? 'gold' : 'gray'">star</mat-icon>
-        <mat-icon (click)="rateProduct(4)" [style.color]="rating >= 4 ? 'gold' : 'gray'">star</mat-icon>
-        <mat-icon (click)="rateProduct(5)" [style.color]="rating >= 5 ? 'gold' : 'gray'">star</mat-icon>
+
+<div class="orders-page">
+  <h1>Order History</h1>
+  <p class="page-subtitle">Track your past purchases and their delivery details.</p>
+
+  <div class="orders-loading" *ngIf="loading">Loading your orders…</div>
+
+  <div class="empty-orders" *ngIf="!loading && !orders.length">
+    <mat-icon>receipt_long</mat-icon>
+    <p>You haven't placed any orders yet.</p>
+    <a routerLink="/products">Start shopping</a>
+  </div>
+
+  <div class="orders-list" *ngIf="!loading && orders.length">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-header">
+        <div>
+          <span class="order-id">Order #{{ order._id.slice(-8) }}</span>
+          <span class="order-date">{{ order.createdAt | date: 'mediumDate' }}</span>
+        </div>
+        <span class="status-chip">Placed</span>
       </div>
-      
-    </div>
 
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of order.items">
+          <span class="item-name">{{ item.name }} &times; {{ item.quantity }}</span>
+          <span class="item-price">${{ item.price * item.quantity | number:'1.2-2' }}</span>
+        </div>
+      </div>
 
+      <div class="order-fulfillment" *ngIf="order.fulfillment as fulfillment">
+        <mat-icon>{{ fulfillment.method === 'delivery' ? 'local_shipping' : 'storefront' }}</mat-icon>
+        <div>
+          <p class="fulfillment-title">
+            {{ fulfillment.method === 'delivery' ? 'Delivery' : 'Pickup' }} &middot;
+            {{ fulfillment.scheduledDate }} &middot;
+            {{ fulfillment.timeWindow | titlecase }}
+          </p>
+          <p class="fulfillment-detail" *ngIf="fulfillment.method === 'delivery' && fulfillment.address">
+            {{ fulfillment.address.street }}, {{ fulfillment.address.city }}<span *ngIf="fulfillment.address.state">, {{ fulfillment.address.state }}</span>, {{ fulfillment.address.country }}
+          </p>
+          <p class="fulfillment-detail" *ngIf="fulfillment.method === 'pickup' && fulfillment.pickupLocation">
+            {{ fulfillment.pickupLocation.name }} — {{ fulfillment.pickupLocation.address }}
+          </p>
+          <p class="fulfillment-detail" *ngIf="fulfillment.instructions">Notes: {{ fulfillment.instructions }}</p>
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <span>Total</span>
+        <span class="order-total">${{ order.total | number:'1.2-2' }}</span>
+      </div>
     </div>
+  </div>
+</div>
