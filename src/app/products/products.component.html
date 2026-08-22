@@ -28,6 +28,7 @@
           <img [src]="product.imageUrl" alt="{{ product.name }}">
         </a>
         <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
+        <app-favorite-button class="favorite-toggle" [product]="product"></app-favorite-button>
         <button mat-mini-fab color="primary" class="quick-add" (click)="addToCart(product)" aria-label="Add to cart">
           <mat-icon>add_shopping_cart</mat-icon>
         </button>

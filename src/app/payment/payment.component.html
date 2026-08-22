@@ -41,5 +41,8 @@
 <div class="payment-container confirmation" *ngIf="orderConfirmed">
     <h2>Thank you for your order!</h2>
     <p>Order ID: {{ confirmedOrderId }}</p>
-    <button mat-raised-button color="primary" (click)="continueShopping()">Continue Shopping</button>
+    <div class="confirmation-actions">
+      <button mat-raised-button color="primary" [routerLink]="['/orders', confirmedOrderId]">View Order</button>
+      <button mat-stroked-button (click)="continueShopping()">Continue Shopping</button>
+    </div>
 </div>

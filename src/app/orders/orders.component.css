@@ -51,10 +51,19 @@
 }
 
 .order-card {
+  display: block;
   background: #fff;
   border-radius: 14px;
   padding: 1.5rem 1.75rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 26, 46, 0.1);
 }
 
 .order-header {
@@ -81,10 +90,23 @@
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #2e7d32;
-  background: rgba(46, 125, 50, 0.1);
+  color: #3f51b5;
+  background: rgba(63, 81, 181, 0.1);
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-chip.delivered,
+.status-chip.picked_up {
+  color: #2e7d32;
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.status-chip.out_for_delivery,
+.status-chip.ready_for_pickup {
+  color: #e65100;
+  background: rgba(230, 81, 0, 0.1);
 }
 
 .order-items {

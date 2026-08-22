@@ -1,0 +1,10 @@
+<button
+  mat-icon-button
+  type="button"
+  class="favorite-btn"
+  [class.active]="(favoriteIds$ | async)?.has(product._id)"
+  [class.pulse]="justToggled"
+  (click)="onClick($event)"
+  [attr.aria-label]="(favoriteIds$ | async)?.has(product._id) ? 'Remove from favorites' : 'Add to favorites'">
+  <mat-icon>{{ (favoriteIds$ | async)?.has(product._id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+</button>

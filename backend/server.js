@@ -5,6 +5,7 @@ const productRoutes = require('./routes/products');
 const categoryRoutes = require('./routes/categories');
 const orderRoutes = require('./routes/orders');
 const authRoutes = require('./routes/auth');
+const favoriteRoutes = require('./routes/favorites');
 
 const app = express();
 const port = 3000; // Choose a suitable port number
@@ -24,6 +25,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/favorites', favoriteRoutes);
 
 // Start the server
 app.listen(port, () => {

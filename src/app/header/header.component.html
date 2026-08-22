@@ -32,6 +32,9 @@
         <button mat-button routerLink="/admin-dash">Admin Dashboard</button>
       </div>
         
+        <button mat-icon-button routerLink="/favorites" *ngIf="isLoggedIn$ | async" [matBadge]="(favoriteCount$ | async) || ''" [matBadgeHidden]="!(favoriteCount$ | async)" matBadgeColor="warn" matBadgeSize="small" aria-label="My Favorites">
+            <mat-icon>favorite</mat-icon>
+        </button>
         <button mat-icon-button routerLink="/cart" [matBadge]="(cartCount$ | async) || ''" [matBadgeHidden]="!(cartCount$ | async)" matBadgeColor="warn" matBadgeSize="small">
             <mat-icon>shopping_cart</mat-icon>
         </button>

@@ -1,0 +1,51 @@
+<app-admin-header></app-admin-header>
+
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Orders</h1>
+    <p class="page-subtitle">{{ orders.length }} order{{ orders.length === 1 ? '' : 's' }} placed</p>
+  </div>
+
+  <div class="orders-loading" *ngIf="loading">Loading orders…</div>
+
+  <div class="empty-state" *ngIf="!loading && !orders.length">No orders have been placed yet.</div>
+
+  <div class="orders-list" *ngIf="!loading && orders.length">
+    <mat-card class="order-row" *ngFor="let order of orders">
+      <div class="order-row-header">
+        <div>
+          <span class="order-id">Order #{{ order._id.slice(-8) }}</span>
+          <span class="order-date">{{ order.createdAt | date: 'medium' }}</span>
+        </div>
+        <span class="order-total">${{ order.total | number: '1.2-2' }}</span>
+      </div>
+
+      <div class="order-items-summary">
+        {{ order.items.length }} item{{ order.items.length === 1 ? '' : 's' }} &middot;
+        {{ order.fulfillment.method === 'delivery' ? 'Delivery' : 'Pickup' }} &middot;
+        {{ order.fulfillment.scheduledDate }} ({{ order.fulfillment.timeWindow | titlecase }})
+      </div>
+
+      <app-order-status-stepper
+        [status]="order.status"
+        [method]="order.fulfillment.method"
+        [statusHistory]="order.statusHistory">
+      </app-order-status-stepper>
+
+      <div class="order-row-footer">
+        <button
+          mat-raised-button
+          color="primary"
+          *ngIf="nextStep(order) as next"
+          [disabled]="updatingId === order._id"
+          (click)="advance(order)">
+          Advance to: {{ next.label }}
+        </button>
+        <span class="completed-note" *ngIf="!nextStep(order)">
+          <mat-icon>check_circle</mat-icon>
+          Fulfillment complete
+        </span>
+      </div>
+    </mat-card>
+  </div>
+</div>

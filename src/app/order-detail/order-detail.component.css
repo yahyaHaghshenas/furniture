@@ -1,0 +1,163 @@
+:host {
+  display: block;
+  background: #fafafa;
+  min-height: 60vh;
+}
+
+.detail-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 4rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+
+.back-link:hover {
+  color: #3f51b5;
+}
+
+.back-link mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.receipt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.receipt-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.placed-date {
+  margin: 0;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.tracker-card {
+  overflow-x: auto;
+}
+
+.eta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eee;
+  color: #444;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.eta mat-icon {
+  color: #3f51b5;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.detail-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.payment-heading {
+  margin-top: 1.5rem;
+}
+
+.line-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  color: #444;
+  font-size: 0.92rem;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.line-item.total {
+  border-bottom: none;
+  border-top: 1px solid #eee;
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 1rem;
+}
+
+.detail-line {
+  margin: 0 0 0.5rem;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.detail-loading,
+.detail-not-found {
+  text-align: center;
+  padding: 5rem 1rem;
+  color: #888;
+}
+
+.detail-not-found mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #ccc;
+  margin-bottom: 0.75rem;
+}
+
+.detail-not-found a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #3f51b5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .detail-page {
+    padding: 1.25rem 1.25rem 3rem;
+  }
+
+  .receipt-header {
+    flex-direction: column;
+  }
+
+  .detail-columns {
+    grid-template-columns: 1fr;
+  }
+}

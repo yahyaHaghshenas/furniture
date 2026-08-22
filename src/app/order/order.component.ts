@@ -37,8 +37,11 @@ export class OrderComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    const productId = this.route.snapshot.paramMap.get('id')!;
-    this.getProductDetails(productId);
+    this.route.paramMap.subscribe(params => {
+      const productId = params.get('id')!;
+      this.getProductDetails(productId);
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    });
   }
 
   getProductDetails(productId: string) {

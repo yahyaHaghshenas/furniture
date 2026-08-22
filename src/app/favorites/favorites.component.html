@@ -1,0 +1,43 @@
+<app-header></app-header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Saved by you</span>
+    <h1>Your Favorites</h1>
+    <p *ngIf="favorites$ | async as favorites">
+      {{ favorites.length }} piece{{ favorites.length === 1 ? '' : 's' }} you're keeping an eye on.
+    </p>
+  </div>
+</section>
+
+<section class="favorites-section" *ngIf="favorites$ | async as favorites">
+  <div class="favorites-grid" *ngIf="favorites.length; else emptyState">
+    <div class="favorite-card" *ngFor="let product of favorites">
+      <div class="favorite-media">
+        <a [routerLink]="['/order', product._id]" class="media-link">
+          <img [src]="product.imageUrl" alt="{{ product.name }}">
+        </a>
+        <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
+        <app-favorite-button class="favorite-toggle" [product]="product"></app-favorite-button>
+      </div>
+      <div class="favorite-info">
+        <a [routerLink]="['/order', product._id]" class="favorite-name">{{ product.name }}</a>
+        <div class="favorite-footer">
+          <span class="favorite-price">${{ product.price }}</span>
+          <button mat-mini-fab color="primary" (click)="addToCart(product)" aria-label="Add to cart">
+            <mat-icon>add_shopping_cart</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-favorites">
+      <mat-icon>favorite_border</mat-icon>
+      <h2>No favorites yet</h2>
+      <p>Start browsing and tap the heart on anything you love — it'll show up here.</p>
+      <a routerLink="/products" mat-raised-button color="primary" class="browse-btn">Browse Products</a>
+    </div>
+  </ng-template>
+</section>

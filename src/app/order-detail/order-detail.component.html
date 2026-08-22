@@ -1,0 +1,73 @@
+<app-header></app-header>
+
+<div class="detail-page" *ngIf="order && !loading">
+  <a routerLink="/orders" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Back to orders
+  </a>
+
+  <div class="receipt-header">
+    <div>
+      <h1>Order #{{ order._id.slice(-8) }}</h1>
+      <p class="placed-date">Placed on {{ order.createdAt | date: 'medium' }}</p>
+    </div>
+    <button mat-stroked-button color="primary" (click)="downloadReceipt()" [disabled]="downloading">
+      <mat-icon>download</mat-icon>
+      {{ downloading ? 'Preparing…' : 'Download Receipt' }}
+    </button>
+  </div>
+
+  <section class="card tracker-card">
+    <app-order-status-stepper
+      [status]="order.status"
+      [method]="order.fulfillment.method"
+      [statusHistory]="order.statusHistory">
+    </app-order-status-stepper>
+    <p class="eta">
+      <mat-icon>schedule</mat-icon>
+      {{ estimatedArrivalLabel }}
+    </p>
+  </section>
+
+  <div class="detail-columns">
+    <section class="card">
+      <h2>Items</h2>
+      <div class="line-item" *ngFor="let item of order.items">
+        <span>{{ item.name }} &times; {{ item.quantity }}</span>
+        <span>${{ item.price * item.quantity | number: '1.2-2' }}</span>
+      </div>
+      <div class="line-item total">
+        <span>Total</span>
+        <span>${{ order.total | number: '1.2-2' }}</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ order.fulfillment.method === 'delivery' ? 'Delivery Details' : 'Pickup Details' }}</h2>
+      <p class="detail-line">{{ order.fulfillment.scheduledDate }} &middot; {{ order.fulfillment.timeWindow | titlecase }}</p>
+      <p class="detail-line" *ngIf="order.fulfillment.method === 'delivery' && order.fulfillment.address as address">
+        {{ address.street }}, {{ address.city }}<span *ngIf="address.state">, {{ address.state }}</span>, {{ address.country }}
+      </p>
+      <p class="detail-line" *ngIf="order.fulfillment.method === 'delivery' && order.fulfillment.phone">
+        Contact: {{ order.fulfillment.phone }}
+      </p>
+      <p class="detail-line" *ngIf="order.fulfillment.method === 'pickup' && order.fulfillment.pickupLocation as location">
+        {{ location.name }} — {{ location.address }}
+      </p>
+      <p class="detail-line" *ngIf="order.fulfillment.instructions">Notes: {{ order.fulfillment.instructions }}</p>
+
+      <h2 class="payment-heading">Payment</h2>
+      <p class="detail-line">PayPal Order ID: {{ order.paypal.orderId }}</p>
+      <p class="detail-line" *ngIf="order.paypal.payerEmail">Paid by: {{ order.paypal.payerEmail }}</p>
+      <p class="detail-line">Status: {{ order.paypal.status }}</p>
+    </section>
+  </div>
+</div>
+
+<div class="detail-loading" *ngIf="loading">Loading order…</div>
+
+<div class="detail-not-found" *ngIf="notFound">
+  <mat-icon>search_off</mat-icon>
+  <p>We couldn't find that order.</p>
+  <a routerLink="/orders">Back to orders</a>
+</div>

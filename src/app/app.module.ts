@@ -37,6 +37,11 @@ import { ImageLightboxComponent } from './shared/image-lightbox/image-lightbox.c
 import { MatDialogModule } from '@angular/material/dialog';
 import { CartComponent } from './cart/cart.component';
 import { CheckoutComponent } from './checkout/checkout.component';
+import { FavoritesComponent } from './favorites/favorites.component';
+import { FavoriteButtonComponent } from './shared/favorite-button/favorite-button.component';
+import { OrderStatusStepperComponent } from './shared/order-status-stepper/order-status-stepper.component';
+import { OrderDetailComponent } from './order-detail/order-detail.component';
+import { ManageOrdersComponent } from './admin-dash/manage-orders/manage-orders.component';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
@@ -66,6 +71,11 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     ImageLightboxComponent,
     CartComponent,
     CheckoutComponent,
+    FavoritesComponent,
+    FavoriteButtonComponent,
+    OrderStatusStepperComponent,
+    OrderDetailComponent,
+    ManageOrdersComponent,
 
   ],
   imports: [

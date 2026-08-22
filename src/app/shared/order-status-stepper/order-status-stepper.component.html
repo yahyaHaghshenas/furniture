@@ -1,0 +1,14 @@
+<div class="stepper">
+  <ng-container *ngFor="let step of steps; let last = last">
+    <div class="step" [class.done]="step.state === 'done'" [class.current]="step.state === 'current'">
+      <div class="step-icon">
+        <mat-icon>{{ step.state === 'done' ? 'check' : step.icon }}</mat-icon>
+      </div>
+      <div class="step-label">
+        <span class="step-title">{{ step.label }}</span>
+        <span class="step-date" *ngIf="step.reachedAt">{{ step.reachedAt | date: 'MMM d, h:mm a' }}</span>
+      </div>
+    </div>
+    <div class="step-connector" *ngIf="!last" [class.done]="step.state === 'done'"></div>
+  </ng-container>
+</div>

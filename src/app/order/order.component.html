@@ -43,7 +43,10 @@
 
     <div class="detail-info">
       <span class="category-badge" *ngIf="product.category">{{ product.category }}</span>
-      <h1>{{ product.name }}</h1>
+      <div class="title-row">
+        <h1>{{ product.name }}</h1>
+        <app-favorite-button [product]="product"></app-favorite-button>
+      </div>
       <p class="detail-price">${{ product.price }}</p>
       <p class="detail-description">{{ product.description }}</p>
 
