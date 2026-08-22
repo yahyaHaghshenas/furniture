@@ -47,6 +47,7 @@
         <h1>{{ product.name }}</h1>
         <app-favorite-button [product]="product"></app-favorite-button>
       </div>
+      <app-star-rating *ngIf="reviews.length" [rating]="avgRating" [count]="reviews.length" [readonly]="true" class="detail-rating"></app-star-rating>
       <p class="detail-price">${{ product.price }}</p>
       <p class="detail-description">{{ product.description }}</p>
 
@@ -77,6 +78,115 @@
       </div>
     </div>
   </div>
+
+  <section class="reviews">
+    <h2>Ratings &amp; Reviews</h2>
+
+    <div class="reviews-layout">
+      <div class="reviews-sidebar">
+        <div class="rating-summary-card" *ngIf="reviews.length">
+          <span class="summary-score">{{ avgRating | number: '1.1-1' }}</span>
+          <app-star-rating [rating]="avgRating" [readonly]="true"></app-star-rating>
+          <span class="summary-count">{{ reviews.length }} review{{ reviews.length === 1 ? '' : 's' }}</span>
+        </div>
+
+        <div class="review-form-shell" *ngIf="isLoggedIn; else signInPrompt">
+          <h3>{{ myReview ? 'Edit your review' : 'Write a review' }}</h3>
+          <app-star-rating [rating]="ratingInput" [readonly]="false" (ratingChange)="ratingInput = $event"></app-star-rating>
+
+          <mat-form-field appearance="outline" class="comment-field">
+            <mat-label>Share your thoughts about this product</mat-label>
+            <textarea matInput rows="3" [(ngModel)]="commentInput"></textarea>
+          </mat-form-field>
+
+          <div class="media-attach-row">
+            <div class="attach-group">
+              <label class="attach-btn">
+                <mat-icon>add_photo_alternate</mat-icon>
+                Add photos
+                <input type="file" accept="image/*" multiple hidden (change)="onPhotoFilesSelected($event)">
+              </label>
+              <div class="media-thumbs">
+                <div class="media-thumb" *ngFor="let url of keptPhotoUrls">
+                  <img [src]="url" alt="Review photo">
+                  <button type="button" class="remove-thumb" (click)="removeKeptPhoto(url)" aria-label="Remove photo">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+                <div class="media-thumb" *ngFor="let preview of newPhotoPreviews; let i = index">
+                  <img [src]="preview" alt="New review photo">
+                  <button type="button" class="remove-thumb" (click)="removeNewPhoto(i)" aria-label="Remove photo">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="attach-group">
+              <label class="attach-btn">
+                <mat-icon>videocam</mat-icon>
+                Add videos
+                <input type="file" accept="video/*" multiple hidden (change)="onVideoFilesSelected($event)">
+              </label>
+              <div class="media-thumbs">
+                <div class="media-thumb video" *ngFor="let url of keptVideoUrls">
+                  <video [src]="url"></video>
+                  <button type="button" class="remove-thumb" (click)="removeKeptVideo(url)" aria-label="Remove video">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+                <div class="media-thumb video" *ngFor="let preview of newVideoPreviews; let i = index">
+                  <video [src]="preview"></video>
+                  <button type="button" class="remove-thumb" (click)="removeNewVideo(i)" aria-label="Remove video">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-form-actions">
+            <button mat-raised-button color="primary" [disabled]="!ratingInput || submittingReview" (click)="submitReview()">
+              {{ submittingReview ? 'Submitting…' : (myReview ? 'Update Review' : 'Submit Review') }}
+            </button>
+            <button mat-button color="warn" *ngIf="myReview" (click)="deleteMyReview()">Delete Review</button>
+          </div>
+        </div>
+        <ng-template #signInPrompt>
+          <div class="sign-in-prompt">
+            <p>Sign in to leave a review.</p>
+            <button mat-stroked-button color="primary" (click)="goToLogin()">Sign In</button>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="reviews-main">
+        <div class="review-list" *ngIf="reviews.length; else noReviews">
+          <div class="review-card" *ngFor="let review of reviews">
+            <div class="review-card-header">
+              <span class="reviewer-name">{{ review.userName }}</span>
+              <span class="review-date">{{ review.createdAt | date: 'mediumDate' }}</span>
+            </div>
+            <app-star-rating [rating]="review.rating" [readonly]="true"></app-star-rating>
+            <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
+
+            <div class="review-media" *ngIf="review.photos.length || review.videos.length">
+              <button type="button" class="review-media-thumb" *ngFor="let photo of review.photos; let i = index" (click)="openReviewPhoto(review.photos, i)">
+                <img [src]="photo" alt="Review photo">
+              </button>
+              <button type="button" class="review-media-thumb video" *ngFor="let video of review.videos" (click)="openReviewVideo(video)">
+                <video [src]="video" preload="metadata"></video>
+                <mat-icon class="play-overlay">play_circle</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        <ng-template #noReviews>
+          <p class="no-reviews">No reviews yet — be the first to share your thoughts.</p>
+        </ng-template>
+      </div>
+    </div>
+  </section>
 
   <section class="related" *ngIf="relatedProducts.length">
     <h2>You might also like</h2>

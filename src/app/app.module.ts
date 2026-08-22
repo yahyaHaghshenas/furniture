@@ -34,6 +34,7 @@ import { EditProductComponent } from './admin-dash/edit-product/edit-product.com
 import { CategoriesComponent } from './admin-dash/categories/categories.component';
 import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.component';
 import { ImageLightboxComponent } from './shared/image-lightbox/image-lightbox.component';
+import { VideoLightboxComponent } from './shared/video-lightbox/video-lightbox.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { CartComponent } from './cart/cart.component';
 import { CheckoutComponent } from './checkout/checkout.component';
@@ -42,6 +43,7 @@ import { FavoriteButtonComponent } from './shared/favorite-button/favorite-butto
 import { OrderStatusStepperComponent } from './shared/order-status-stepper/order-status-stepper.component';
 import { OrderDetailComponent } from './order-detail/order-detail.component';
 import { ManageOrdersComponent } from './admin-dash/manage-orders/manage-orders.component';
+import { StarRatingComponent } from './shared/star-rating/star-rating.component';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
@@ -69,6 +71,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     CategoriesComponent,
     ConfirmDialogComponent,
     ImageLightboxComponent,
+    VideoLightboxComponent,
     CartComponent,
     CheckoutComponent,
     FavoritesComponent,
@@ -76,6 +79,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     OrderStatusStepperComponent,
     OrderDetailComponent,
     ManageOrdersComponent,
+    StarRatingComponent,
 
   ],
   imports: [

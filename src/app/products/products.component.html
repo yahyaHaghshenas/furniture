@@ -35,6 +35,13 @@
       </div>
       <div class="product-info">
         <a [routerLink]="['/order', product._id]" class="product-name">{{ product.name }}</a>
+        <app-star-rating
+          *ngIf="ratingFor(product._id) as rating"
+          [rating]="rating.avgRating"
+          [count]="rating.count"
+          [readonly]="true"
+          class="product-rating">
+        </app-star-rating>
         <p class="product-description">{{ product.description }}</p>
         <div class="product-footer">
           <span class="product-price">${{ product.price }}</span>

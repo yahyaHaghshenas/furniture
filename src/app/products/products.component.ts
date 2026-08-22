@@ -4,7 +4,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ProductService } from '../services/product.service';
 import { CartService } from '../services/cart.service';
 import { CategoryService } from '../services/category.service';
+import { ReviewService } from '../services/review.service';
 import { Product } from '../models/product';
+import { ReviewSummary } from '../models/review';
 
 @Component({
   selector: 'app-products',
@@ -19,6 +21,7 @@ export class ProductsComponent implements OnInit {
   products: Product[] = [];
   categories: any[] = [];
   activeCategory: string | null = null;
+  ratingSummaries = new Map<string, ReviewSummary>();
 
   constructor(
     private router: Router,
@@ -26,6 +29,7 @@ export class ProductsComponent implements OnInit {
     private productService: ProductService,
     private cartService: CartService,
     private categoryService: CategoryService,
+    private reviewService: ReviewService,
     private snackBar: MatSnackBar,
   ) { }
 
@@ -45,11 +49,25 @@ export class ProductsComponent implements OnInit {
     this.productService.getProducts(this.activeCategory || undefined).subscribe(
       products => {
         this.products = products;
+        this.loadRatingSummaries(products.map(p => p._id));
       },
       error => {
         console.error('Error getting products:', error);
       }
     );
+  }
+
+  private loadRatingSummaries(productIds: string[]): void {
+    this.reviewService.getSummaries(productIds).subscribe({
+      next: (summaries) => {
+        this.ratingSummaries = new Map(summaries.map(s => [s.productId, s]));
+      },
+      error: (error) => console.error('Error loading rating summaries:', error),
+    });
+  }
+
+  ratingFor(productId: string): ReviewSummary | undefined {
+    return this.ratingSummaries.get(productId);
   }
 
   addToCart(product: Product) {

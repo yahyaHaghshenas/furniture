@@ -1,0 +1,16 @@
+<div class="star-rating" [class.interactive]="!readonly">
+  <div class="stars-base" *ngIf="readonly">
+    <mat-icon *ngFor="let s of stars">star</mat-icon>
+    <div class="stars-fill" [style.width.%]="fillPercent">
+      <mat-icon *ngFor="let s of stars">star</mat-icon>
+    </div>
+  </div>
+
+  <div class="stars-interactive" *ngIf="!readonly">
+    <button type="button" *ngFor="let s of stars" (click)="setRating(s)" [attr.aria-label]="'Rate ' + s + ' stars'">
+      <mat-icon>{{ s <= rating ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <span class="rating-count" *ngIf="count !== undefined">({{ count }})</span>
+</div>
